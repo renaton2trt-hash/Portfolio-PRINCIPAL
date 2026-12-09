@@ -11,7 +11,8 @@ Portfolio-PRINCIPAL/
 ├── index.html                  # Página principal do portfólio
 ├── style.css                   # Tema escuro com acento verde esmeralda e layout responsivo
 ├── script.js                   # Filtros de projetos, carrossel interativo e formulário
-├── curriculo.html              # Currículo formatado para visualização e exportação em PDF
+├── Curriculo-Renato-Pereira.pdf # Currículo atualizado em PDF (download direto pelo botão Baixar CV)
+├── curriculo.html              # Fonte HTML do currículo formatado para A4
 ├── favicon.svg                 # Ícone da aba
 ├── assets/                     # Foto de perfil e capturas 16:9 em WebP de todas as 6 demos
 ├── saude-mental-jovens/        # Dashboard executivo + Relatório R Markdown
