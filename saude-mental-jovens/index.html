@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Executivo — Ansiolíticos e Antidepressivos em Jovens no Brasil (2014–2025)</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --surface: #f1f5f9; --border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #0f4c81; --accent: #be185d;
+      --teal: #2a9d8f; --warn: #d97706; --err: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; background: #dbeafe; color: #1e3a8a; padding: 3px 10px; border-radius: 999px; }
+    h1 { font-size: 20px; margin: 8px 0 4px; }
+    h2 { font-size: 15px; margin: 0 0 4px; }
+    .muted { color: var(--muted); font-size: 13px; margin: 0; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border); }
+    .tab-btn { border: 1px solid var(--border); background: var(--surface); color: var(--fg); padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .hidden { display: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 8px; }
+    select { padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); font-size: 12.5px; }
+    .bar-bg { height: 10px; background: var(--surface); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .bar-fg { height: 100%; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div id="portfolio-demo-bar" style="background:#101312;color:#f4f7f5;border-bottom:1px solid #2b3530;padding:10px 18px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+    <a href="../" style="color:#00e69a;text-decoration:none;font-weight:800;">← Voltar ao portfólio · Renato Pereira</a>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+      <a href="./relatorio.html" style="color:#00e69a;text-decoration:none;font-weight:700;">Relatório Clínico (R Markdown) ↗</a>
+      <a href="https://github.com/renaton2trt-hash/projeto-saude-mental-jovens-br" target="_blank" rel="noopener noreferrer" style="color:#b8c2bc;text-decoration:none;font-weight:700;">Ver código no GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
+        <span class="badge">Brasil • Últimos 10 Anos (2014–2025) • Versão Offline Portável</span>
+        <span class="muted" style="font-family:monospace">Python • R • SQL • Excel • Power BI</span>
+      </div>
+      <h1>Trajetória do Uso de Ansiolíticos e Antidepressivos entre Jovens e Adolescentes no Brasil</h1>
+      <p class="muted">Fontes Oficiais: ANVISA/SNGPC, CFF/IQVIA, IBGE (PeNSE 2015–2024, PNS 2013–2019, Censo 2022), DATASUS (RAPS/SINAN), Fiocruz e IESS.</p>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="t1">1. Trajetória 10 Anos</button>
+        <button class="tab-btn" data-tab="t2">2. Dois Brasis (Per Capita)</button>
+        <button class="tab-btn" data-tab="t3">3. Jovens &amp; Gênero (PeNSE/RAPS)</button>
+        <button class="tab-btn" data-tab="t4">4. Motivos &amp; Notas Clínicas</button>
+      </div>
+    </header>
+
+    <section class="grid-4">
+      <div class="card"><div class="muted">Antidepressivos (2017 → 2022)</div><div class="kpi-val" style="color:var(--primary)">+66,8%</div><div class="muted">67,6M → 112,8M caixas (CAGR +10,8%/ano)</div></div>
+      <div class="card"><div class="muted">Ansiedade RAPS 15–19a (2023)</div><div class="kpi-val" style="color:var(--err)">157,0 /100k</div><div class="muted">Superou adultos ≥20a (112,5/100k)</div></div>
+      <div class="card"><div class="muted">Brecha de Gênero (PeNSE 2024)</div><div class="kpi-val" style="color:var(--accent)">2,46×</div><div class="muted">Tristeza constante: 41,0% F vs. 16,7% M</div></div>
+      <div class="card"><div class="muted">Intoxicação Medicamentosa (&lt;20a)</div><div class="kpi-val" style="color:var(--err)">288.093</div><div class="muted">SINAN 2013–2023 (53,8% do total)</div></div>
+    </section>
+
+    <section id="t1" class="panel grid-2">
+      <div class="card">
+        <h2>Trajetória Nacional CFF/IQVIA (2017–2024*)</h2>
+        <p class="muted">Unidades vendidas (milhões) • OLS Antidepressivos: +9,67 mi/ano (R² = 0,987; p &lt; 0,001)</p>
+        <div id="svg-traj" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h2>Ansiolíticos (SNGPC) &amp; Mix 2024</h2>
+        <div style="margin:12px 0">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span>Antidepressivos (2024)</span><strong>74%</strong></div>
+          <div class="bar-bg"><div class="bar-fg" style="width:74%;background:var(--primary)"></div></div>
+        </div>
+        <div style="margin:12px 0">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span>Ansiolíticos (2024)</span><strong>26%</strong></div>
+          <div class="bar-bg"><div class="bar-fg" style="width:26%;background:var(--accent)"></div></div>
+        </div>
+        <div style="margin:12px 0">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span>Clonazepam entre Top 5 BZD</span><strong>47%</strong></div>
+          <div class="bar-bg"><div class="bar-fg" style="width:47%;background:var(--teal)"></div></div>
+        </div>
+        <div class="box"><strong>ANVISA SNGPC (2014–2021):</strong> 345,5 milhões de caixas dos 5 principais benzodiazepínicos (123,5 mil/dia). Pico de 47,3M em 2020. Transmissão obrigatória suspensa pela RDC 586/2021 (2021–2024) e retomada em 2025.</div>
+      </div>
+    </section>
+
+    <section id="t2" class="panel hidden card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+        <div>
+          <h2>Dois Brasis: Consumo Per Capita (2022) vs. Aceleração Pandêmica (2019–2022)</h2>
+          <p class="muted">Kruskal-Wallis regional p &lt; 0,001 • Spearman Convergência: ρ = -0,792 (p &lt; 0,001)</p>
+        </div>
+        <label class="muted">Região:
+          <select id="sel-reg">
+            <option value="TODAS">Todas (26 UFs)</option>
+            <option value="Sul">Sul</option><option value="Sudeste">Sudeste</option>
+            <option value="Centro-Oeste">Centro-Oeste</option><option value="Nordeste">Nordeste</option><option value="Norte">Norte</option>
+          </select>
+        </label>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>UF</th><th>Região</th><th class="num">Caixas/1.000 hab (2022)</th><th class="num">Aceleração 2019→2022</th></tr></thead>
+          <tbody id="tb-uf"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="t3" class="panel hidden grid-2">
+      <div class="card">
+        <h2>Disparidade de Gênero — IBGE PeNSE 2024 (13–17 anos)</h2>
+        <p class="muted">n = 118.099 estudantes (div. mar/2026)</p>
+        <table style="margin-top:10px">
+          <thead><tr><th>Indicador</th><th class="num">Meninas</th><th class="num">Meninos</th><th class="num">Razão F/M</th></tr></thead>
+          <tbody>
+            <tr><td>Irritados / nervosos (30d)</td><td class="num">58,1%</td><td class="num">27,6%</td><td class="num"><strong>2,11×</strong></td></tr>
+            <tr><td>Vontade de autolesão (12m)</td><td class="num">43,4%</td><td class="num">20,5%</td><td class="num"><strong>2,12×</strong></td></tr>
+            <tr><td>Tristeza frequente (30d)</td><td class="num">41,0%</td><td class="num">16,7%</td><td class="num"><strong>2,46×</strong></td></tr>
+            <tr><td>Insatisfação corporal</td><td class="num">36,1%</td><td class="num">18,2%</td><td class="num"><strong>1,98×</strong></td></tr>
+            <tr><td>Vida não vale a pena (30d)</td><td class="num">25,0%</td><td class="num">12,0%</td><td class="num"><strong>2,08×</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Inversão Etária (RAPS 2023) &amp; Paradoxo de Gênero (Fiocruz 2025)</h2>
+        <div class="box"><strong>DATASUS RAPS 2023 (Ansiedade):</strong> 15–19 anos: <strong>157,0/100k</strong> | 10–14 anos: <strong>125,8/100k</strong> | Adultos ≥20 anos: <strong>112,5/100k</strong>.</div>
+        <div class="box"><strong>IBGE PNS (2013 → 2019):</strong> Depressão em jovens de 18–21 anos saltou de <strong>2,47% para 6,23% (+152%)</strong>.</div>
+        <div class="box"><strong>Fiocruz Informe II (2025):</strong> Homens jovens (15–29a) concentram <strong>61,3% das internações psiquiátricas</strong> (708,4 vs. 450,0/100k) e risco de suicídio de 36,8/100k (107,9 em indígenas 20–24a).</div>
+        <div class="box"><strong>Déficit Escolar (PeNSE 2024):</strong> Somente <strong>34,1%</strong> das escolas têm profissional de saúde mental no quadro (45,8% com suporte na pública vs. 58,2% na privada).</div>
+      </div>
+    </section>
+
+    <section id="t4" class="panel hidden grid-2">
+      <div class="card">
+        <h2>7 Principais Motivos Identificados</h2>
+        <div class="box"><strong>1. Choque Pandêmico (COVID-19):</strong> +16,8% em antidepressivos e pico de 47,3M de benzodiazepínicos em 2020.</div>
+        <div class="box"><strong>2. Redes Sociais &amp; Imagem Corporal:</strong> Insatisfação corporal subiu de 19,1% (2015) → 22,2% (2019) → 27,2% (2024).</div>
+        <div class="box"><strong>3. Violência &amp; Bullying:</strong> 69,2% dos adolescentes com autolesão sofreram bullying; 20% agressão física por pais/responsáveis.</div>
+        <div class="box"><strong>4. Pressão Acadêmica &amp; Trabalho:</strong> +152% em depressão na transição 18–21 anos (PNS).</div>
+        <div class="box"><strong>5. Déficit Psicossocial:</strong> Escassez de psicólogos na escola/SUS favorece medicalização rápida.</div>
+        <div class="box"><strong>6. Menor Estigma &amp; Migração Clínica:</strong> Maior busca por tratamento e preferência por ISRS (74%) vs. BZD (26%).</div>
+        <div class="box"><strong>7. Automedicação &amp; Acesso Domiciliar:</strong> 288.093 intoxicações medicamentosas em &lt;20a (SINAN 2013–2023).</div>
+      </div>
+      <div class="card">
+        <h2>Notas Clínicas para Médicos (Psiquiatria, Pediatria, MFC)</h2>
+        <div class="box"><strong>Rastreio Ativo (10–19 anos):</strong> Incorporar triagem estruturada de ansiedade, depressão, bullying e violência familiar em consultas de rotina.</div>
+        <div class="box"><strong>Uso Racional de Benzodiazepínicos:</strong> Evitar prescrição crônica (&gt;12 sem.) em jovens; combater renovação acrítica de receitas e planejar desprescrição gradual.</div>
+        <div class="box"><strong>ISRS e Monitoramento Precoce:</strong> Reavaliar em 2–4 semanas após início/ajuste de dose pelo risco inicial de agitação ou piora de ideação suicida em &lt;25 anos.</div>
+        <div class="box"><strong>Farmacovigilância Domiciliar:</strong> Em jovens com ideação suicida/autolesão, orientar guarda trancada dos medicamentos em casa, prescrição fracionada e evitar tricíclicos.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const serie = [[2017,131.9],[2018,139.6],[2019,151.3],[2020,173.7],[2021,185.7],[2022,195.8],[2023,212.1],[2024,220.4]];
+    const ufs = [
+      ["RS - Rio Grande do Sul","Sul",968.4,19.2],["MG - Minas Gerais","Sudeste",920.5,34.9],["DF - Distrito Federal","Centro-Oeste",859.4,30.5],
+      ["SC - Santa Catarina","Sul",727.1,31.3],["PR - Paraná","Sul",665.0,28.7],["ES - Espírito Santo","Sudeste",661.4,46.1],
+      ["GO - Goiás","Centro-Oeste",617.8,31.1],["RJ - Rio de Janeiro","Sudeste",571.9,32.9],["SP - São Paulo","Sudeste",555.3,36.8],
+      ["MS - Mato Grosso do Sul","Centro-Oeste",509.2,34.5],["RN - Rio Grande do Norte","Nordeste",508.2,46.8],["PB - Paraíba","Nordeste",499.6,61.0],
+      ["PE - Pernambuco","Nordeste",484.5,54.8],["RO - Rondônia","Norte",467.9,29.2],["PI - Piauí","Nordeste",465.0,56.0],
+      ["MT - Mato Grosso","Centro-Oeste",429.4,32.1],["CE - Ceará","Nordeste",403.7,56.4],["TO - Tocantins","Norte",365.7,45.0],
+      ["SE - Sergipe","Nordeste",360.7,44.2],["BA - Bahia","Nordeste",323.1,61.6],["AL - Alagoas","Nordeste",309.3,52.3],
+      ["MA - Maranhão","Nordeste",204.0,57.4],["RR - Roraima","Norte",162.6,43.9],["PA - Pará","Norte",157.7,52.0],
+      ["AP - Amapá","Norte",145.7,33.5],["AM - Amazonas","Norte",114.2,50.2]
+    ];
+    (function drawSvg(){
+      const w=500, h=220, pL=42, pR=18, pT=22, pB=30;
+      const x = i => pL + (i/(serie.length-1))*(w-pL-pR);
+      const y = v => pT + (1-(v-110)/130)*(h-pT-pB);
+      let s = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto">`;
+      s += `<rect x="${x(3)-18}" y="${pT}" width="${x(4)-x(3)+36}" height="${h-pT-pB}" fill="#fee2e2" rx="4"/>`;
+      s += `<polyline fill="none" stroke="#0f4c81" stroke-width="3" points="${serie.map((d,i)=>x(i)+","+y(d[1])).join(" ")}"/>`;
+      serie.forEach((d,i)=>{
+        s += `<circle cx="${x(i)}" cy="${y(d[1])}" r="4.5" fill="#0f4c81"/>`;
+        s += `<text x="${x(i)}" y="${y(d[1])-9}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${d[1]}M</text>`;
+        s += `<text x="${x(i)}" y="${h-8}" text-anchor="middle" font-size="11" fill="#475569">${d[0]}</text>`;
+      });
+      s += `</svg>`;
+      document.getElementById("svg-traj").innerHTML = s;
+    })();
+    function renderTable(reg){
+      const f = reg==="TODAS" ? ufs : ufs.filter(r=>r[1]===reg);
+      document.getElementById("tb-uf").innerHTML = f.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td class="num">${r[2].toFixed(1)}</td><td class="num" style="${r[3]>=50?'color:#dc2626;font-weight:700':''}">+${r[3].toFixed(1)}%</td></tr>`).join("");
+    }
+    document.getElementById("sel-reg").addEventListener("change", e=>renderTable(e.target.value));
+    renderTable("TODAS");
+    document.querySelectorAll(".tab-btn").forEach(btn=>btn.addEventListener("click",()=>{
+      document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));
+      document.getElementById(btn.dataset.tab).classList.remove("hidden");
+    }));
+  </script>
+</body>
+</html>
