@@ -3,32 +3,192 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Currículo — Renato da Silva Pereira</title>
+  <title>Currículo — Renato da Silva Pereira | Desenvolvimento &amp; Análise de Dados</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    @page { size: A4; margin: 10mm 13mm; }
-    :root { --ink:#111827; --muted:#4b5563; --accent:#065f46; --line:#e5e7eb; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:#f3f4f6; color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.38; }
-    .toolbar { max-width:840px; margin:16px auto 0; padding:0 16px; display:flex; justify-content:space-between; gap:12px; }
-    .btn { padding:9px 16px; border-radius:999px; font:700 13px Inter,sans-serif; text-decoration:none; cursor:pointer; border:1px solid #d1d5db; background:#fff; color:var(--ink); }
-    .btn-primary { background:#065f46; border-color:#065f46; color:#fff; }
-    .sheet { max-width:840px; margin:14px auto 32px; padding:30px 36px; background:#fff; border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.08); }
-    header { border-bottom:2px solid var(--accent); padding-bottom:9px; margin-bottom:12px; }
-    h1 { margin:0; font-size:22px; letter-spacing:-.02em; }
-    .role { margin:3px 0 6px; color:var(--accent); font-weight:700; font-size:13px; }
-    .contact { font-size:11.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:4px 12px; }
-    .contact a { color:var(--ink); text-decoration:none; font-weight:600; }
-    h2 { margin:12px 0 5px; font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--line); padding-bottom:3px; }
-    p, li { font-size:11.6px; color:#1f2937; margin:0; }
-    ul { margin:4px 0 0; padding-left:16px; }
-    li { margin-bottom:3px; }
-    .item-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-weight:700; font-size:12px; margin-top:6px; }
-    .item-sub { color:var(--muted); font-size:11.5px; font-weight:600; }
+    @page { size: A4; margin: 9mm 12mm; }
+    :root {
+      --ink: #0f172a;
+      --body: #1e293b;
+      --muted: #475569;
+      --accent: #047857;
+      --accent-soft: #ecfdf5;
+      --line: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f1f5f9;
+      color: var(--body);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.36;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .toolbar {
+      max-width: 840px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      font: 700 13px Inter, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .sheet {
+      max-width: 840px;
+      margin: 14px auto 32px;
+      padding: 28px 34px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, .08);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 11px;
+      margin-bottom: 11px;
+      border-bottom: 2px solid var(--accent);
+    }
+    h1 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: var(--ink);
+    }
+    .role {
+      margin: 3px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .contact {
+      text-align: right;
+      font-size: 10.8px;
+      color: var(--muted);
+      line-height: 1.5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .contact a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-links {
+      margin-top: 2px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .contact-links a { color: var(--accent); font-weight: 700; }
+    h2 {
+      margin: 11px 0 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    p { margin: 0; font-size: 11.2px; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .proj {
+      padding: 6.5px 10px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      background: #fafdfc;
+    }
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .proj-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .proj-tag {
+      font-size: 9.8px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .proj p { font-size: 10.8px; color: var(--body); }
+    .proj-url { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 16px;
+    }
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+    }
+    .stack-box strong {
+      display: block;
+      font-size: 10.6px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .stack-box span {
+      font-size: 10.6px;
+      color: var(--muted);
+    }
+    ul { margin: 3px 0 0; padding-left: 15px; }
+    li { font-size: 10.9px; margin-bottom: 3px; }
+    .edu-item { margin-bottom: 5px; }
+    .edu-item strong { display: block; font-size: 11.2px; color: var(--ink); }
+    .edu-item span { font-size: 10.5px; color: var(--muted); }
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.2px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+    .exp-date { color: var(--muted); font-size: 10.4px; font-weight: 600; white-space: nowrap; }
     @media print {
-      body { background:#fff; }
-      .toolbar { display:none; }
-      .sheet { margin:0; padding:0; box-shadow:none; border-radius:0; max-width:none; }
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .sheet { margin: 0; padding: 0; box-shadow: none; border-radius: 0; max-width: none; }
     }
   </style>
 </head>
@@ -40,77 +200,114 @@
 
   <article class="sheet">
     <header>
-      <h1>Renato da Silva Pereira</h1>
-      <p class="role">Análise de Dados · Automação de Processos · Suporte Técnico de TI &amp; MDM</p>
+      <div>
+        <h1>Renato da Silva Pereira</h1>
+        <p class="role">Desenvolvimento Full-Stack &amp; Análise de Dados · Python · SQL · R · Power BI</p>
+      </div>
       <div class="contact">
-        <span>São João de Meriti, Rio de Janeiro, RJ</span>
-        <span>(21) 98720-4633</span>
-        <a href="mailto:renato.n2.trt@gmail.com">renato.n2.trt@gmail.com</a>
-        <a href="https://renaton2trt-hash.github.io/Portfolio-PRINCIPAL/">Portfólio</a>
-        <a href="https://www.linkedin.com/in/renato-silva-pereira-analisededados">LinkedIn</a>
-        <a href="https://github.com/renaton2trt-hash">GitHub</a>
+        <div>Rio de Janeiro, RJ · (21) 98720-4633</div>
+        <div><a href="mailto:renato.n2.trt@gmail.com">renato.n2.trt@gmail.com</a></div>
+        <div class="contact-links">
+          <a href="https://renaton2trt-hash.github.io/Portfolio-PRINCIPAL/">Portfólio</a>
+          <a href="https://www.linkedin.com/in/renato-silva-pereira-analisededados">LinkedIn</a>
+          <a href="https://github.com/renaton2trt-hash">GitHub</a>
+        </div>
       </div>
     </header>
 
     <section>
-      <h2>Resumo Profissional</h2>
-      <p>Profissional com mais de 15 anos de experiência em suporte técnico de TI, resolução de incidentes complexos, atendimento corporativo e sustentação de sistemas (presencial e remoto). Formado em Análise e Desenvolvimento de Sistemas (Estácio de Sá) e capacitado em Análise de Dados (Data Science Academy, IBM SkillsBuild e Santander Open Academy), atua na integração entre operação de TI e dados — desenvolvendo pipelines ETL em Python/SQL, análises estatísticas em R, dashboards em Power BI/Excel e aplicações web voltadas à melhoria de processos.</p>
+      <h2>Perfil Profissional</h2>
+      <p>Profissional de tecnologia com foco em <strong>Desenvolvimento Full-Stack e Análise de Dados</strong>, graduado em <strong>Análise e Desenvolvimento de Sistemas (ADS)</strong> e com <strong>Pós-graduação em Análise e Ciência de Dados</strong>. Atua na construção ponta a ponta de pipelines ETL (Python/SQL), modelagem analítica, estudos estatísticos reproduzíveis (Python/R), dashboards executivos (Power BI/Excel) e aplicações web em produção (JavaScript, TypeScript, Node.js, React e Firebase), combinando rigor de engenharia com visão prática construída em mais de 15 anos de ambientes corporativos de TI.</p>
     </section>
 
     <section>
-      <h2>Experiência Profissional</h2>
-      <div class="item-head"><span>Técnico de Suporte de TI &amp; MDM — Stefanini</span><span class="item-sub">set/2017 – presente</span></div>
-      <ul>
-        <li>Configuração administrativa da ferramenta GLPI em ambientes de homologação e produção.</li>
-        <li>Criação e distribuição de pacotes de instalação de software via PDQ Deploy e gerenciamento de dispositivos móveis (MDM).</li>
-        <li>Configuração de mídia para certificação digital (ICP-Brasil), serviços de autenticação (Google Authenticator), criação/reprodução de imagens de SO, gerenciamento de impressoras de rede e suporte a Zoom e Teams.</li>
-      </ul>
-
-      <div class="item-head"><span>Técnico de Suporte de TI — Spread Tecnologia</span><span class="item-sub">jun/2016 – set/2017</span></div>
-      <ul>
-        <li>Atendimento técnico presencial e remoto, manutenção de estações corporativas e sustentação de sistemas.</li>
-      </ul>
-
-      <div class="item-head"><span>Técnico de Suporte Júnior — PremierIT Global Services</span><span class="item-sub">mar/2010 – fev/2016</span></div>
-      <ul>
-        <li>Suporte técnico de TI em ambiente corporativo, diagnóstico operacional e atendimento a usuários.</li>
-      </ul>
+      <h2>Projetos em Produção &amp; Portfólio Técnico</h2>
+      <div class="projects-grid">
+        <div class="proj">
+          <div class="proj-head">
+            <span class="proj-title">SAlemanyReyes — Plataforma Full-Stack de Ensino de Idiomas (Em Produção)</span>
+            <span class="proj-tag">JS ES2022 · Node.js · Firebase · WebRTC</span>
+          </div>
+          <p>Produto web em produção (<a class="proj-url" href="https://salemanyreyes-idiomas.web.app">salemanyreyes-idiomas.web.app</a>) com arquitetura serverless custo zero, pagamento PIX EMVCo (CRC16) com trava SHA-256 anti-duplicidade, gerador nativo binário de comprovantes PDF/JPEG em Canvas/JS, automação via Apps Script, agenda sem conflitos, sala WebRTC, LGPD e WCAG AAA.</p>
+        </div>
+        <div class="proj">
+          <div class="proj-head">
+            <span class="proj-title">Saúde Mental de Jovens no Brasil (2014–2025) — Pipeline Analítico &amp; BI</span>
+            <span class="proj-tag">Python · R · SQL Star Schema · Power BI</span>
+          </div>
+          <p>Estudo clínico-epidemiológico reproduzível integrando bases oficiais (ANVISA, IBGE, DATASUS, CFF e Fiocruz) em banco SQLite Star Schema, 10 consultas SQL, testes estatísticos em SciPy e R (Wilcoxon, Spearman, Kruskal-Wallis, OLS), 10 gráficos 300 DPI, Excel com fórmulas vivas, modelo DAX/Power BI e dashboard executivo interativo.</p>
+        </div>
+        <div class="proj">
+          <div class="proj-head">
+            <span class="proj-title">Gestão de Transferência de Patrimônio (Sistema Ágora) — ETL &amp; SLA</span>
+            <span class="proj-tag">Python · pandas · SQLite · Streamlit</span>
+          </div>
+          <p>Pipeline ETL automatizado para ingestão, padronização e validação de exportações CSV do ERP Ágora em banco analítico SQLite, com consultas DBeaver e dashboard de indicadores de SLA e valor movimentado — reduzindo horas semanais de planilhas manuais para execução em segundos.</p>
+        </div>
+        <div class="proj">
+          <div class="proj-head">
+            <span class="proj-title">ClinicaPro &amp; OdontoMapa — Aplicações Web SaaS &amp; Analytics</span>
+            <span class="proj-tag">Node.js 22 · SQLite Nativo · Webhook · SEO</span>
+          </div>
+          <p>Sistemas web completos sem dependências externas: CRM Kanban com alertas +24h, captação via Webhook UTM, cálculo automático de CAC e ROI por canal, portal de busca geolocalizada com SEO server-side (Schema.org), monetização recorrente (Asaas) e fluxo LGPD.</p>
+        </div>
+        <div class="proj">
+          <div class="proj-head">
+            <span class="proj-title">JW Publisher Companion — Aplicação Web de Gestão</span>
+            <span class="proj-tag">React 18 · TypeScript · Tailwind · Vitest</span>
+          </div>
+          <p>Aplicação modular em React/TypeScript com mapa interativo de territórios, fluxo de designações (envio, aceite, recusa e devolução), programação semanal, perfis de acesso e suíte de testes Vitest e Playwright.</p>
+        </div>
+      </div>
     </section>
 
     <section>
-      <h2>Projetos em Destaque (Portfólio com Demos ao Vivo)</h2>
-      <ul>
-        <li><strong>Saúde Mental de Jovens no Brasil (2014–2025):</strong> Estudo clínico-epidemiológico reproduzível com bases oficiais (ANVISA, IBGE, DATASUS, CFF, Fiocruz), Star Schema SQLite, Python (pandas/SciPy), R (ggplot2/R Markdown), Excel e Power BI.</li>
-        <li><strong>Gestão de Transferência de Patrimônio (Sistema Ágora):</strong> Pipeline ETL em Python e SQLite automatizando exportações CSV do ERP Ágora com indicadores de SLA e valor movimentado.</li>
-        <li><strong>SAlemanyReyes — Escola de Idiomas Virtual:</strong> Plataforma full-stack em produção (Firebase + Apps Script) com PIX EMVCo, gerador nativo de PDF/JPEG, agenda sem conflitos e WebRTC.</li>
-        <li><strong>ClinicaPro &amp; OdontoMapa:</strong> Aplicações em Node.js 22 + SQLite nativo (CRM Kanban, Webhook UTM, cálculo de CAC/ROI, busca geolocalizada com SEO Schema.org, Asaas e LGPD).</li>
-      </ul>
+      <h2>Stack Técnica</h2>
+      <div class="stack-grid">
+        <div class="stack-box">
+          <strong>Análise de Dados, Estatística &amp; BI</strong>
+          <span>Python (pandas, SciPy, Matplotlib, Streamlit), R (ggplot2, R Markdown), SQL, SQLite (Star Schema, Window Functions), Power BI (DAX, Power Query M), Excel Avançado, Pipelines ETL.</span>
+        </div>
+        <div class="stack-box">
+          <strong>Desenvolvimento Web &amp; Engenharia</strong>
+          <span>JavaScript (ES2022), TypeScript, Node.js, React, Vite, Tailwind CSS, HTML5/CSS3, Firebase (Auth, Firestore, Hosting), APIs REST, Webhooks/UTM, Google Apps Script, Git/GitHub, LGPD &amp; WCAG.</span>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Formação Acadêmica</h2>
-      <ul>
-        <li><strong>Graduação em Análise e Desenvolvimento de Sistemas (ADS)</strong> — Universidade Estácio de Sá (concluída em jun/2025)</li>
-        <li><strong>Manutenção de Computadores</strong> — SOS Educação Profissional (2008)</li>
-      </ul>
-    </section>
+    <div class="two-col">
+      <section>
+        <h2>Formação Acadêmica</h2>
+        <div class="edu-item">
+          <strong>Pós-graduação em Análise e Ciência de Dados</strong>
+          <span>Especialização Lato Sensu · Dados, Estatística, BI e Modelagem Analítica</span>
+        </div>
+        <div class="edu-item">
+          <strong>Graduação em Análise e Desenvolvimento de Sistemas (ADS)</strong>
+          <span>Universidade Estácio de Sá · Concluída em jun/2025</span>
+        </div>
 
-    <section>
-      <h2>Cursos e Qualificações</h2>
-      <ul>
-        <li><strong>Data Fundamentals — IBM SkillsBuild</strong> (IBM, 2025) · <strong>Introdução à Ciência de Dados</strong> (Santander Open Academy, 2025)</li>
-        <li><strong>Fundamentos de Linguagem Python para Análise de Dados</strong> (Data Science Academy, jun/2025)</li>
-        <li><strong>Analista de Dados do Microsoft Power BI — PL-300</strong> (Microsoft, em andamento)</li>
-        <li><strong>Sophie | Beyond Technology — IA</strong> (Academia Stefanini, 2021) · <strong>Curso Básico de Redes</strong> (DlteC do Brasil, 2017, 8h)</li>
-      </ul>
-    </section>
+        <h2>Qualificações &amp; Treinamento Atual em Dados</h2>
+        <ul>
+          <li><strong>Fundamentos de Dados (Data Fundamentals)</strong> — IBM SkillsBuild (2025)</li>
+          <li><strong>Treinamento Atual em Dados &amp; BI:</strong> Python para Análise de Dados (Data Science Academy), Ciência de Dados (Santander Open Academy) e Microsoft Power BI (trilha PL-300)</li>
+        </ul>
+      </section>
 
-    <section>
-      <h2>Competências, Idiomas e Informações Adicionais</h2>
-      <p><strong>Dados &amp; BI:</strong> Python, pandas, SciPy, R (ggplot2), SQL, SQLite, Power BI (DAX / Power Query M), Excel, ETL.<br>
-      <strong>Infraestrutura &amp; Web:</strong> GLPI, PDQ Deploy, MDM, ICP-Brasil, JavaScript, TypeScript, Node.js, React, Firebase, Git/GitHub.<br>
-      <strong>Idiomas:</strong> Português (fluente) · Inglês (básico) · <strong>Atuação complementar:</strong> Trabalho voluntário como gerente de projetos.</p>
-    </section>
+      <section>
+        <h2>Experiência Corporativa em TI</h2>
+        <div class="exp-head"><span>Stefanini · Operações, Automação &amp; Dados de TI</span><span class="exp-date">2017 – presente</span></div>
+        <ul>
+          <li>Administração da plataforma ITSM/GLPI (homologação e produção) e acompanhamento de indicadores de SLA.</li>
+          <li>Automação de distribuição de pacotes de software (PDQ Deploy), gestão de dispositivos móveis (MDM) e melhoria contínua de processos.</li>
+        </ul>
+        <div class="exp-head"><span>Trajetória Anterior &amp; Gestão</span><span class="exp-date">2010 – 2017</span></div>
+        <ul>
+          <li>Atuação em ambientes corporativos de TI (Spread Tecnologia e PremierIT Global Services) e trabalho voluntário como gerente de projetos.</li>
+        </ul>
+        <p style="margin-top:5px;color:var(--muted);"><strong>Idiomas:</strong> Português (nativo) · Inglês (básico — leitura técnica)</p>
+      </section>
+    </div>
   </article>
 </body>
 </html>
