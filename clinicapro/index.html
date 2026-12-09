@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinicaPro — CRM Clínico, Agenda e ROI (Demo Interativa)</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17231c; --muted: #5c6b61; --line: #dfe7dc;
+      --green: #15803d; --emerald: #10b981; --coral: #e11d48;
+      --surface: rgba(255,255,255,.94);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 8% -4%, rgba(16,185,129,.18), transparent 34rem),
+        radial-gradient(circle at 92% 0, rgba(225,29,72,.09), transparent 30rem),
+        linear-gradient(180deg, #f7f6f0, #f1f5ef);
+      min-height: 100vh;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(21,128,61,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(21,128,61,.035) 1px, transparent 1px);
+      background-size: 44px 44px; mask-image: linear-gradient(to bottom, black, transparent 68%);
+    }
+    .appbar { position: sticky; top: 14px; z-index: 20; padding: 0 24px; }
+    .appbar-inner {
+      max-width: 1240px; margin: auto; padding: 10px 14px 10px 16px;
+      border: 1px solid rgba(223,231,220,.95); border-radius: 999px;
+      background: rgba(255,255,255,.88); box-shadow: 0 14px 38px rgba(21,128,61,.1);
+      backdrop-filter: blur(18px); display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-mark {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px;
+      background: linear-gradient(135deg, #166534, #10b981 58%, #34d399); color: #fff; font-weight: 900; font-size: 14px;
+    }
+    .brand strong { display: block; font-size: 14px; letter-spacing: -.02em; }
+    .brand span { display: block; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .appbar-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-pill {
+      padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      text-decoration: none; color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0;
+    }
+    .nav-pill:hover { background: #dcfce7; }
+    .source-label {
+      padding: 8px 12px; border-radius: 999px; background: #dcfce7; color: #166534;
+      font-size: 11px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase;
+    }
+    main { position: relative; max-width: 1240px; margin: auto; padding: 42px 24px 48px; }
+    .report-head { display: grid; grid-template-columns: minmax(0,1fr) 410px; gap: 36px; align-items: end; margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-flex; margin: 0; padding: 7px 12px; border: 1px solid #bbf7d0; border-radius: 999px;
+      background: rgba(255,255,255,.82); color: #166534; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase;
+    }
+    h1 { margin: 16px 0 12px; font-size: clamp(34px, 4.8vw, 56px); line-height: 1.02; letter-spacing: -.05em; }
+    .lead { margin: 0; color: #536358; font-size: 16.5px; line-height: 1.62; max-width: 660px; }
+    .toolbar { padding: 20px; border: 1px solid var(--line); border-radius: 26px; background: rgba(255,255,255,.92); box-shadow: 0 18px 44px rgba(21,128,61,.09); }
+    .toolbar-title { margin: 0 0 12px; font-size: 11px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; color: #3f5547; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    button { padding: 10px 15px; border-radius: 999px; font: 800 13px Inter, system-ui, sans-serif; cursor: pointer; transition: transform .15s ease; }
+    button:hover { transform: translateY(-1px); }
+    .primary { border: 0; background: linear-gradient(135deg, #166534, #10b981); color: #fff; box-shadow: 0 10px 22px rgba(16,185,129,.22); }
+    .secondary { border: 1px solid var(--line); background: #fff; color: #334155; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .card { padding: 20px 18px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: 0 14px 34px rgba(21,128,61,.06); }
+    .card:nth-child(1) { background: #f0fdf4; }
+    .card:nth-child(2) { background: #ecfeff; }
+    .card:nth-child(3) { background: #fffbeb; }
+    .card:nth-child(4) { background: #fdf2f8; }
+    .card span { display: block; color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+    .card strong { display: block; margin-top: 10px; font-size: 27px; line-height: 1.05; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .card small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .panel { margin-bottom: 18px; padding: 24px; border: 1px solid var(--line); border-radius: 26px; background: var(--surface); box-shadow: 0 18px 44px rgba(21,128,61,.06); }
+    .panel h2 { margin: 0 0 14px; font-size: 17px; letter-spacing: -.025em; }
+    .kanban { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 14px; overflow-x: auto; }
+    .col { background: #f5f8f5; border: 1px solid var(--line); border-radius: 20px; padding: 14px; min-height: 280px; }
+    .col-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: #36503f; }
+    .col-count { background: #dcfce7; color: #166534; padding: 2px 9px; border-radius: 999px; font-size: 11px; }
+    .lead-card { background: #fff; border: 1px solid #e1e9e1; border-radius: 16px; padding: 13px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.03); }
+    .lead-card.stale { border-left: 4px solid #e11d48; }
+    .lead-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .lead-card strong { font-size: 13.5px; }
+    .lead-val { color: #15803d; font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+    .lead-meta { margin: 6px 0 10px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .chip { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #eef4ef; color: #374a3e; }
+    .chip.alert { background: #ffe4e6; color: #be123c; }
+    .lead-btns { display: flex; gap: 6px; }
+    .mini-btn { padding: 6px 10px; font-size: 11.5px; border-radius: 10px; border: 1px solid #bbf7d0; background: #f0fdf4; color: #166534; font-weight: 800; }
+    .mini-btn:hover { background: #dcfce7; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .roi-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .roi-form label { display: block; font-size: 12px; font-weight: 800; color: #3f5547; margin-bottom: 5px; }
+    .roi-form input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font: 700 14px Inter, sans-serif; }
+    .roi-result { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; font-size: 13.5px; line-height: 1.65; }
+    .bar-row { display: grid; grid-template-columns: 125px 1fr 110px; align-items: center; gap: 10px; margin: 11px 0; font-size: 13px; }
+    .track { height: 10px; border-radius: 999px; background: #e8eee9; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #166534, #10b981); }
+    .toast { display: none; margin-bottom: 14px; padding: 12px 16px; border-radius: 16px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 13px; font-weight: 700; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 18px; color: var(--muted); font-size: 13px; }
+    footer a { color: #166534; font-weight: 800; text-decoration: none; }
+    @media (max-width: 960px) {
+      .report-head, .grid-2 { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .source-label { display: none; }
+      .metrics, .roi-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand" href="../">
+        <div class="brand-mark">CP</div>
+        <span>
+          <strong>ClinicaPro · CRM Clínico &amp; ROI</strong>
+          <span>Node.js 22 + SQLite nativo · Kanban, Webhook UTM e Financeiro</span>
+        </span>
+      </a>
+      <div class="appbar-nav">
+        <span class="source-label">Demo interativa no navegador</span>
+        <a class="nav-pill" href="../">← Portfólio</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="report-head">
+      <div>
+        <p class="eyebrow">SaaS · CRM Kanban · Marketing Analytics</p>
+        <h1>CRM clínico com CAC, ROI por canal e Webhook UTM</h1>
+        <p class="lead">Simule a entrada de novos leads via Webhook UTM, avance pacientes pelas etapas do funil Kanban e veja o faturamento, a taxa de conversão e o ROI por canal recalcularem em tempo real.</p>
+      </div>
+      <div class="toolbar">
+        <p class="toolbar-title">Ações rápidas da demonstração</p>
+        <div class="actions">
+          <button type="button" class="primary" id="webhookBtn">+ Simular Webhook UTM</button>
+          <button type="button" class="secondary" id="exportBtn">Exportar CSV</button>
+          <button type="button" class="secondary" id="resetBtn">Resetar base</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <section class="metrics" aria-label="KPIs clínicos">
+      <article class="card"><span>Leads no funil</span><strong id="kLeads">—</strong><small id="kStale">— alertas +24h</small></article>
+      <article class="card"><span>Receita fechada</span><strong id="kReceita">—</strong><small>lançada no financeiro</small></article>
+      <article class="card"><span>CAC médio</span><strong id="kCac">—</strong><small>investimento R$ 4.200/mês</small></article>
+      <article class="card"><span>ROI de marketing</span><strong id="kRoi">—</strong><small id="kConv">conversão do funil</small></article>
+    </section>
+
+    <section class="panel">
+      <h2>Funil CRM Kanban (clique em "Avançar etapa" para fechar e lançar receita automaticamente)</h2>
+      <div class="kanban" id="kanban"></div>
+    </section>
+
+    <section class="grid-2">
+      <article class="panel">
+        <h2>ROI e receita por canal de aquisição (UTM)</h2>
+        <div id="channelBars"></div>
+      </article>
+      <article class="panel">
+        <h2>Calculadora interativa de ROI para clínicas</h2>
+        <div class="roi-form">
+          <div><label for="inInvest">Investimento mensal (R$)</label><input id="inInvest" type="number" value="4200" min="500" step="100"></div>
+          <div><label for="inLeads">Leads captados/mês</label><input id="inLeads" type="number" value="120" min="10" step="5"></div>
+          <div><label for="inConv">Conversão fechada (%)</label><input id="inConv" type="number" value="18" min="1" max="100"></div>
+          <div><label for="inTicket">Ticket médio (R$)</label><input id="inTicket" type="number" value="1450" min="100" step="50"></div>
+        </div>
+        <div class="roi-result" id="roiOutput"></div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Renato Pereira · ClinicaPro (Node.js 22, SQLite nativo, PWA &amp; LGPD · repositório privado)</span>
+      <span><a href="../">← Voltar ao Portfólio Principal</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const INVEST = { 'Meta Ads': 1900, 'Google Ads': 1500, 'Indicação': 300, 'Orgânico': 500 };
+    const STAGES = [
+      { id: 'novo', label: 'Novo Lead' },
+      { id: 'contato', label: 'Em Contato' },
+      { id: 'agendado', label: 'Agendado' },
+      { id: 'fechado', label: 'Fechado (Pago)' }
+    ];
+    const INITIAL_LEADS = [
+      { id: 1, nome: 'Carla Mendes', proc: 'Implante Dentário', valor: 4800, etapa: 'fechado', canal: 'Google Ads', utm: 'implante-rj', stale: false },
+      { id: 2, nome: 'Rafael Souza', proc: 'Ortodontia Alinhador', valor: 3600, etapa: 'fechado', canal: 'Meta Ads', utm: 'sorriso-verao', stale: false },
+      { id: 3, nome: 'Juliana Castro', proc: 'Clareamento + Lentes', valor: 2900, etapa: 'agendado', canal: 'Meta Ads', utm: 'estetica-01', stale: false },
+      { id: 4, nome: 'Bruno Oliveira', proc: 'Prótese Fixa', valor: 3200, etapa: 'agendado', canal: 'Google Ads', utm: 'protese-busca', stale: false },
+      { id: 5, nome: 'Fernanda Lima', proc: 'Harmonização Facial', valor: 2400, etapa: 'contato', canal: 'Meta Ads', utm: 'hof-leads', stale: true },
+      { id: 6, nome: 'Diego Ferreira', proc: 'Avaliação + Limpeza', valor: 650, etapa: 'novo', canal: 'Orgânico', utm: 'maps-rj', stale: true },
+      { id: 7, nome: 'Patrícia Gomes', proc: 'Endodontia (Canal)', valor: 1350, etapa: 'novo', canal: 'Google Ads', utm: 'urgencia-rj', stale: false },
+      { id: 8, nome: 'Marcelo Teixeira', proc: 'Implante Unitário', valor: 4200, etapa: 'fechado', canal: 'Indicação', utm: 'paciente-vip', stale: false }
+    ];
+    const WEBHOOK_POOL = [
+      { nome: 'Amanda Ribeiro', proc: 'Alinhador Transparente', valor: 3900, canal: 'Meta Ads', utm: 'reels-alinhador' },
+      { nome: 'Lucas Nogueira', proc: 'Implante Carga Imediata', valor: 5400, canal: 'Google Ads', utm: 'implante-caxias' },
+      { nome: 'Camila Duarte', proc: 'Lentes em Resina', valor: 2700, canal: 'Meta Ads', utm: 'lentes-rj' }
+    ];
+
+    let leads = structuredClone(INITIAL_LEADS);
+    let nextId = 9;
+    let poolIdx = 0;
+
+    const fmtBRL = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(v);
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+    }
+
+    function advanceLead(id) {
+      const lead = leads.find((l) => l.id === id);
+      if (!lead) return;
+      const idx = STAGES.findIndex((s) => s.id === lead.etapa);
+      if (idx < STAGES.length - 1) {
+        lead.etapa = STAGES[idx + 1].id;
+        lead.stale = false;
+        if (lead.etapa === 'fechado') {
+          showToast(`Receita de ${fmtBRL(lead.valor)} lançada automaticamente no financeiro para ${lead.nome}.`);
+        }
+        render();
+      }
+    }
+
+    function render() {
+      const fechados = leads.filter((l) => l.etapa === 'fechado');
+      const receita = fechados.reduce((s, l) => s + l.valor, 0);
+      const totalInv = Object.values(INVEST).reduce((a, b) => a + b, 0);
+      const cac = fechados.length ? totalInv / fechados.length : totalInv;
+      const roi = totalInv ? ((receita - totalInv) / totalInv) * 100 : 0;
+      const staleCount = leads.filter((l) => l.stale && l.etapa !== 'fechado').length;
+
+      document.getElementById('kLeads').textContent = String(leads.length);
+      document.getElementById('kStale').textContent = `${staleCount} lead(s) com alerta +24h`;
+      document.getElementById('kReceita').textContent = fmtBRL(receita);
+      document.getElementById('kCac').textContent = fmtBRL(cac);
+      document.getElementById('kRoi').textContent = `${roi >= 0 ? '+' : ''}${roi.toFixed(0)}%`;
+      document.getElementById('kConv').textContent = `${fechados.length} fechados (${((fechados.length / leads.length) * 100).toFixed(0)}%)`;
+
+      const kanban = document.getElementById('kanban');
+      kanban.innerHTML = STAGES.map((stage) => {
+        const items = leads.filter((l) => l.etapa === stage.id);
+        return `
+          <div class="col">
+            <div class="col-head"><span>${stage.label}</span><span class="col-count">${items.length}</span></div>
+            ${items.map((l) => `
+              <div class="lead-card ${l.stale && l.etapa !== 'fechado' ? 'stale' : ''}">
+                <div class="lead-top"><strong>${l.nome}</strong><span class="lead-val">${fmtBRL(l.valor)}</span></div>
+                <div class="lead-meta">${l.proc}</div>
+                <div class="tag-row">
+                  <span class="chip">${l.canal}</span>
+                  <span class="chip">utm:${l.utm}</span>
+                  ${l.stale && l.etapa !== 'fechado' ? '<span class="chip alert">Parado +24h</span>' : ''}
+                </div>
+                ${stage.id !== 'fechado' ? `<div class="lead-btns"><button type="button" class="mini-btn" onclick="advanceLead(${l.id})">Avançar etapa →</button></div>` : '<span class="chip" style="background:#dcfce7;color:#166534;">✓ Receita lançada</span>'}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+
+      const channels = Object.keys(INVEST).map((canal) => {
+        const rev = fechados.filter((l) => l.canal === canal).reduce((s, l) => s + l.valor, 0);
+        const inv = INVEST[canal];
+        const chRoi = inv ? ((rev - inv) / inv) * 100 : 0;
+        return { canal, rev, inv, chRoi };
+      }).sort((a, b) => b.rev - a.rev);
+
+      const maxRev = Math.max(...channels.map((c) => c.rev), 1);
+      document.getElementById('channelBars').innerHTML = channels.map((c) => `
+        <div class="bar-row">
+          <strong>${c.canal}</strong>
+          <div class="track"><div class="fill" style="width:${Math.max(5, (c.rev / maxRev) * 100)}%"></div></div>
+          <strong style="text-align:right;">${fmtBRL(c.rev)} (${c.chRoi >= 0 ? '+' : ''}${c.chRoi.toFixed(0)}%)</strong>
+        </div>
+      `).join('');
+    }
+
+    function updateCalc() {
+      const inv = Number(document.getElementById('inInvest').value) || 0;
+      const lds = Number(document.getElementById('inLeads').value) || 0;
+      const conv = Number(document.getElementById('inConv').value) || 0;
+      const ticket = Number(document.getElementById('inTicket').value) || 0;
+      const clientes = Math.round(lds * (conv / 100));
+      const faturamento = clientes * ticket;
+      const cac = clientes ? inv / clientes : 0;
+      const roi = inv ? ((faturamento - inv) / inv) * 100 : 0;
+      document.getElementById('roiOutput').innerHTML = `
+        <strong>Projeção mensal:</strong> ${clientes} pacientes fechados · Faturamento estimado de <strong>${fmtBRL(faturamento)}</strong> · CAC projetado de <strong>${fmtBRL(cac)}</strong> · ROI estimado de <strong>+${roi.toFixed(0)}%</strong>.
+      `;
+    }
+
+    document.getElementById('webhookBtn').addEventListener('click', () => {
+      const tpl = WEBHOOK_POOL[poolIdx % WEBHOOK_POOL.length];
+      poolIdx += 1;
+      leads.unshift({ id: nextId++, ...tpl, etapa: 'novo', stale: false });
+      showToast(`Webhook POST /api/webhook/leads recebido: ${tpl.nome} (${tpl.canal} · utm_campaign=${tpl.utm}).`);
+      render();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      leads = structuredClone(INITIAL_LEADS);
+      document.getElementById('toast').style.display = 'none';
+      render();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const csv = ['ID;Nome;Procedimento;Valor;Etapa;Canal;UTM', ...leads.map((l) => `${l.id};${l.nome};${l.proc};${l.valor};${l.etapa};${l.canal};${l.utm}`)].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'clinicapro-financeiro-leads.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    ['inInvest', 'inLeads', 'inConv', 'inTicket'].forEach((id) => document.getElementById(id).addEventListener('input', updateCalc));
+    render();
+    updateCalc();
+  </script>
+</body>
+</html>

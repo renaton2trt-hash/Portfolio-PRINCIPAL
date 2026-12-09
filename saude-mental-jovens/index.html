@@ -33,18 +33,58 @@
     select { padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); font-size: 12.5px; }
     .bar-bg { height: 10px; background: var(--surface); border-radius: 999px; overflow: hidden; margin-top: 4px; }
     .bar-fg { height: 100%; border-radius: 999px; }
+  
+    body {
+      background:
+        radial-gradient(circle at 8% -4%, rgba(15, 76, 129, .12), transparent 34rem),
+        radial-gradient(circle at 92% 0, rgba(42, 157, 143, .14), transparent 30rem),
+        linear-gradient(180deg, #f8fafc, #f1f5f9);
+    }
+    .rp-appbar { position: sticky; top: 12px; z-index: 20; padding: 12px 16px 0; }
+    .rp-appbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 10px 14px 10px 16px;
+      border: 1px solid #dbe4ee; border-radius: 999px;
+      background: rgba(255,255,255,.9); backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(15, 76, 129, .08);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .rp-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0f172a; }
+    .rp-mark {
+      display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, #0f4c81, #2a9d8f); color: #fff; font-weight: 900; font-size: 13px;
+    }
+    .rp-brand strong { display: block; font-size: 13.5px; }
+    .rp-brand span { display: block; font-size: 11px; color: #475569; font-weight: 600; }
+    .rp-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .rp-pill {
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      text-decoration: none; color: #0f4c81; background: #eff6ff; border: 1px solid #bfdbfe;
+    }
+    .rp-pill:hover { background: #dbeafe; }
+    .rp-pill-accent { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .rp-pill-accent:hover { background: #d1fae5; }
+
   </style>
 </head>
 <body>
-  <div id="portfolio-demo-bar" style="background:#101312;color:#f4f7f5;border-bottom:1px solid #2b3530;padding:10px 18px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-    <a href="../" style="color:#00e69a;text-decoration:none;font-weight:800;">← Voltar ao portfólio · Renato Pereira</a>
-    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
-      <a href="./relatorio.html" style="color:#00e69a;text-decoration:none;font-weight:700;">Relatório Clínico (R Markdown) ↗</a>
-      <a href="https://github.com/renaton2trt-hash/projeto-saude-mental-jovens-br" target="_blank" rel="noopener noreferrer" style="color:#b8c2bc;text-decoration:none;font-weight:700;">Ver código no GitHub ↗</a>
+  <header class="rp-appbar">
+    <div class="rp-appbar-inner">
+      <a class="rp-brand" href="../">
+        <span class="rp-mark">RP</span>
+        <span>
+          <strong>Saúde Mental de Jovens no Brasil (2014–2025)</strong>
+          <span>Estudo Clínico-Epidemiológico · Python, R, SQL, Power BI &amp; Excel</span>
+        </span>
+      </a>
+      <div class="rp-nav">
+        <a class="rp-pill rp-pill-accent" href="./relatorio.html">Relatório R Markdown ↗</a>
+        <a class="rp-pill" href="../">← Portfólio</a>
+        <a class="rp-pill" href="https://github.com/renaton2trt-hash/projeto-saude-mental-jovens-br" target="_blank" rel="noopener noreferrer">Código GitHub ↗</a>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <div class="container">
+<div class="container">
     <header class="card">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
         <span class="badge">Brasil • Últimos 10 Anos (2014–2025) • Versão Offline Portável</span>

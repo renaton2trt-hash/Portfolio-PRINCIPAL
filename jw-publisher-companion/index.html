@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JW Publisher Companion — Gestão de Territórios e Reuniões (Demo Interativa)</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#17231c; --muted:#5c6b61; --line:#dfe7dc; --green:#15803d; --surface:rgba(255,255,255,.94); }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;
+      background: radial-gradient(circle at 8% -4%, rgba(16,185,129,.16), transparent 34rem), radial-gradient(circle at 92% 0, rgba(245,158,11,.13), transparent 32rem), linear-gradient(180deg,#f7f6f0,#f1f5ef);
+      min-height:100vh;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none;
+      background-image:linear-gradient(rgba(21,128,61,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(21,128,61,.035) 1px,transparent 1px);
+      background-size:44px 44px; mask-image:linear-gradient(to bottom,black,transparent 68%);
+    }
+    .appbar { position:sticky; top:14px; z-index:20; padding:0 24px; }
+    .appbar-inner {
+      max-width:1240px; margin:auto; padding:10px 14px 10px 16px; border:1px solid rgba(223,231,220,.95);
+      border-radius:999px; background:rgba(255,255,255,.88); box-shadow:0 14px 38px rgba(21,128,61,.1);
+      backdrop-filter:blur(18px); display:flex; justify-content:space-between; align-items:center; gap:14px;
+    }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+    .brand-mark { display:grid; place-items:center; width:40px; height:40px; border-radius:14px; background:linear-gradient(135deg,#b45309,#f59e0b); color:#fff; font-weight:900; font-size:14px; }
+    .brand strong { display:block; font-size:14px; }
+    .brand span { display:block; color:var(--muted); font-size:11px; font-weight:650; }
+    .appbar-nav { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .nav-pill { padding:8px 13px; border-radius:999px; font-size:12px; font-weight:800; text-decoration:none; color:#166534; background:#f0fdf4; border:1px solid #bbf7d0; }
+    .source-label { padding:8px 12px; border-radius:999px; background:#fef3c7; color:#92400e; font-size:11px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; }
+    main { position:relative; max-width:1240px; margin:auto; padding:42px 24px 48px; }
+    .report-head { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:36px; align-items:end; margin-bottom:24px; }
+    .eyebrow { display:inline-flex; margin:0; padding:7px 12px; border:1px solid #fde68a; border-radius:999px; background:rgba(255,255,255,.82); color:#92400e; font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; }
+    h1 { margin:16px 0 12px; font-size:clamp(34px,4.8vw,54px); line-height:1.02; letter-spacing:-.05em; }
+    .lead { margin:0; color:#536358; font-size:16.5px; line-height:1.62; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .tab-btn { padding:10px 16px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); font:800 13px Inter,sans-serif; cursor:pointer; }
+    .tab-btn.active { background:#166534; border-color:#166534; color:#fff; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px; }
+    .card { padding:18px; border:1px solid var(--line); border-radius:22px; background:var(--surface); }
+    .card:nth-child(1){background:#f0fdf4}.card:nth-child(2){background:#fffbeb}.card:nth-child(3){background:#ecfeff}.card:nth-child(4){background:#f5f3ff}
+    .card span { display:block; color:var(--muted); font-size:10px; font-weight:900; letter-spacing:.09em; text-transform:uppercase; }
+    .card strong { display:block; margin-top:8px; font-size:28px; letter-spacing:-.04em; }
+    .panel { margin-bottom:18px; padding:22px; border:1px solid var(--line); border-radius:26px; background:var(--surface); box-shadow:0 18px 44px rgba(21,128,61,.06); }
+    .cards-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .t-card { padding:18px; border:1px solid var(--line); border-radius:18px; background:#fff; display:flex; flex-direction:column; gap:8px; }
+    .t-head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .t-card h3 { margin:0; font-size:15.5px; }
+    .st { font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px; }
+    .st-available { background:#dcfce7; color:#166534; }
+    .st-pending { background:#fef3c7; color:#92400e; }
+    .st-assigned { background:#dbeafe; color:#1e40af; }
+    .st-completed { background:#f3e8ff; color:#6b21a8; }
+    .t-meta { margin:0; font-size:12.5px; color:var(--muted); line-height:1.5; }
+    .t-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:8px; }
+    .btn { padding:7px 12px; border-radius:10px; border:1px solid #bbf7d0; background:#f0fdf4; color:#166534; font:800 12px Inter,sans-serif; cursor:pointer; }
+    .btn-sec { border-color:var(--line); background:#fff; color:#475569; }
+    .hidden { display:none; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:11px 12px; border-top:1px solid #e6ece7; text-align:left; }
+    th { background:#f2f7f3; color:#46584c; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+    .toast { display:none; margin-bottom:14px; padding:12px 16px; border-radius:16px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-size:13px; font-weight:700; }
+    footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-top:18px; color:var(--muted); font-size:13px; }
+    footer a { color:#166534; font-weight:800; text-decoration:none; }
+    @media (max-width:960px) { .report-head,.cards-grid { grid-template-columns:1fr; } .metrics { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px) { .source-label { display:none; } }
+  </style>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand" href="../">
+        <div class="brand-mark">JW</div>
+        <span>
+          <strong>JW Publisher Companion</strong>
+          <span>React 18 · TypeScript · Tailwind/shadcn · Gestão de Territórios</span>
+        </span>
+      </a>
+      <div class="appbar-nav">
+        <span class="source-label">Demo com dados fictícios</span>
+        <a class="nav-pill" href="../">← Portfólio</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="report-head">
+      <div>
+        <p class="eyebrow">React · TypeScript · Workflow de Designações</p>
+        <h1>Gestão de territórios, reuniões e discursos</h1>
+        <p class="lead">Simulação interativa do fluxo real da aplicação: designe territórios disponíveis, aceite ou recuse pendências, registre devoluções concluídas e consulte a programação semanal.</p>
+      </div>
+      <div class="panel" style="margin:0;padding:18px;">
+        <p style="margin:0 0 8px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#3f5547;">Filtro rápido de territórios</p>
+        <select id="statusFilter" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:700 13px Inter,sans-serif;">
+          <option value="all">Todos os status</option>
+          <option value="available">Disponíveis</option>
+          <option value="pending">Pendentes de aceite</option>
+          <option value="assigned">Designados</option>
+          <option value="completed">Concluídos</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="territories">Territórios e Fluxo</button>
+      <button type="button" class="tab-btn" data-tab="meetings">Programação de Reuniões</button>
+      <button type="button" class="tab-btn" data-tab="discourses">Temas de Discursos</button>
+    </div>
+
+    <section class="metrics">
+      <article class="card"><span>Disponíveis</span><strong id="mAvail">0</strong></article>
+      <article class="card"><span>Aguardando aceite</span><strong id="mPend">0</strong></article>
+      <article class="card"><span>Em campo</span><strong id="mAssig">0</strong></article>
+      <article class="card"><span>Concluídos</span><strong id="mComp">0</strong></article>
+    </section>
+
+    <section id="tab-territories" class="panel">
+      <div class="cards-grid" id="territoryGrid"></div>
+    </section>
+
+    <section id="tab-meetings" class="panel hidden">
+      <h2 style="margin:0 0 14px;font-size:17px;">Programação semanal (Meio e Fim de Semana)</h2>
+      <table>
+        <thead><tr><th>Dia</th><th>Tipo</th><th>Parte / Responsável (Demo)</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Quinta-feira · 19h30</td><td>Meio de Semana</td><td>Tesouros &amp; Ministério — Coordenação Local</td><td><span class="st st-available">Confirmada</span></td></tr>
+          <tr><td>Domingo · 09h30</td><td>Fim de Semana</td><td>Discurso Público #42 + Estudo Semanal</td><td><span class="st st-assigned">Agendada</span></td></tr>
+          <tr><td>Quinta-feira · 19h30</td><td>Meio de Semana</td><td>Leitura e Demonstrações — Escala Mensal</td><td><span class="st st-pending">Em revisão</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="tab-discourses" class="panel hidden">
+      <h2 style="margin:0 0 14px;font-size:17px;">Catálogo de temas de discursos</h2>
+      <table>
+        <thead><tr><th>Código</th><th>Tema (Exemplo de Catálogo)</th><th>Categoria</th><th>Último uso</th></tr></thead>
+        <tbody>
+          <tr><td><strong>#018</strong></td><td>Valores familiares e comunicação saudável</td><td>Família</td><td>Há 8 meses</td></tr>
+          <tr><td><strong>#042</strong></td><td>Como manter equilíbrio emocional em tempos difíceis</td><td>Vida prática</td><td>Agendado</td></tr>
+          <tr><td><strong>#087</strong></td><td>Respeito, empatia e cooperação na comunidade</td><td>Comunidade</td><td>Disponível</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>Renato Pereira · JW Publisher Companion (React 18, TypeScript, Vite, Tailwind, Vitest &amp; Playwright · repositório privado)</span>
+      <span><a href="../">← Voltar ao Portfólio Principal</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const data = [
+      { id:1, name:'Território 01 — Setor Norte', desc:'Quadras A1 a A6 · Residencial', status:'available', person:null },
+      { id:2, name:'Território 02 — Praça Central', desc:'Comércio local e travessas', status:'pending', person:'Lucas M.' },
+      { id:3, name:'Território 03 — Jardim Sul', desc:'Ruas arborizadas · 8 quadras', status:'assigned', person:'Ana P.' },
+      { id:4, name:'Território 04 — Avenida Leste', desc:'Condomínios e área mista', status:'completed', person:'Carlos R.' },
+      { id:5, name:'Território 05 — Parque Oeste', desc:'Quadras B2 a B7 · Residencial', status:'available', person:null },
+      { id:6, name:'Território 06 — Vila Nova', desc:'Área próxima à estação', status:'assigned', person:'Beatriz S.' }
+    ];
+    const labels = { available:'Disponível', pending:'Pendente', assigned:'Designado', completed:'Concluído' };
+
+    function notify(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+    }
+
+    function updateStatus(id, status, person) {
+      const item = data.find((d) => d.id === id);
+      if (!item) return;
+      item.status = status;
+      if (person !== undefined) item.person = person;
+      notify(`${item.name}: status atualizado para "${labels[status]}".`);
+      render();
+    }
+
+    function render() {
+      const f = document.getElementById('statusFilter').value;
+      document.getElementById('mAvail').textContent = data.filter((d) => d.status === 'available').length;
+      document.getElementById('mPend').textContent = data.filter((d) => d.status === 'pending').length;
+      document.getElementById('mAssig').textContent = data.filter((d) => d.status === 'assigned').length;
+      document.getElementById('mComp').textContent = data.filter((d) => d.status === 'completed').length;
+
+      const list = f === 'all' ? data : data.filter((d) => d.status === f);
+      document.getElementById('territoryGrid').innerHTML = list.map((t) => `
+        <article class="t-card">
+          <div class="t-head"><h3>${t.name}</h3><span class="st st-${t.status}">${labels[t.status]}</span></div>
+          <p class="t-meta">${t.desc}</p>
+          <p class="t-meta"><strong>Responsável:</strong> ${t.person || 'Sem designação ativa'}</p>
+          <div class="t-actions">
+            ${t.status === 'available' ? `<button class="btn" onclick="updateStatus(${t.id},'pending','Equipe Demo')">Designar</button>` : ''}
+            ${t.status === 'pending' ? `<button class="btn" onclick="updateStatus(${t.id},'assigned')">Aceitar</button><button class="btn btn-sec" onclick="updateStatus(${t.id},'available',null)">Recusar</button>` : ''}
+            ${t.status === 'assigned' ? `<button class="btn" onclick="updateStatus(${t.id},'completed')">Registrar devolução</button>` : ''}
+            ${t.status === 'completed' ? `<button class="btn btn-sec" onclick="updateStatus(${t.id},'available',null)">Reabrir ciclo</button>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('statusFilter').addEventListener('change', render);
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['territories','meetings','discourses'].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== btn.dataset.tab);
+        });
+      });
+    });
+    render();
+  </script>
+</body>
+</html>

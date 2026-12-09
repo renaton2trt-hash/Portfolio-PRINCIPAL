@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currículo — Renato da Silva Pereira</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <style>
+    :root { --ink:#111827; --muted:#4b5563; --accent:#0f766e; --line:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f3f4f6; color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; }
+    .toolbar { max-width:840px; margin:18px auto 0; padding:0 16px; display:flex; justify-content:space-between; gap:12px; }
+    .btn { padding:9px 16px; border-radius:999px; font:700 13px Inter,sans-serif; text-decoration:none; cursor:pointer; border:1px solid #d1d5db; background:#fff; color:var(--ink); }
+    .btn-primary { background:#065f46; border-color:#065f46; color:#fff; }
+    .sheet { max-width:840px; margin:16px auto 36px; padding:42px 48px; background:#fff; border-radius:14px; box-shadow:0 12px 32px rgba(0,0,0,.08); }
+    header { border-bottom:2px solid var(--accent); padding-bottom:16px; margin-bottom:22px; }
+    h1 { margin:0; font-size:28px; letter-spacing:-.02em; }
+    .role { margin:4px 0 10px; color:var(--accent); font-weight:700; font-size:15px; }
+    .contact { font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px 16px; }
+    .contact a { color:var(--ink); text-decoration:none; font-weight:600; }
+    h2 { margin:22px 0 10px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--line); padding-bottom:5px; }
+    p, li { font-size:14px; color:#1f2937; }
+    ul { margin:8px 0 0; padding-left:18px; }
+    li { margin-bottom:6px; }
+    .item-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-weight:700; margin-top:10px; }
+    .item-sub { color:var(--muted); font-size:13px; font-weight:600; }
+    @media print {
+      body { background:#fff; }
+      .toolbar { display:none; }
+      .sheet { margin:0; padding:0; box-shadow:none; border-radius:0; max-width:none; }
+    }
+    @media (max-width:640px) { .sheet { padding:24px 20px; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="./">← Voltar ao Portfólio</a>
+    <button type="button" class="btn btn-primary" onclick="window.print()">Salvar em PDF / Imprimir</button>
+  </div>
+
+  <article class="sheet">
+    <header>
+      <h1>Renato da Silva Pereira</h1>
+      <p class="role">Análise de Dados · Automação de Processos · Suporte Técnico N2 &amp; MDM</p>
+      <div class="contact">
+        <span>Rio de Janeiro, RJ</span>
+        <a href="mailto:renato.n2.trt@gmail.com">renato.n2.trt@gmail.com</a>
+        <a href="https://renaton2trt-hash.github.io/Portfolio-PRINCIPAL/">renaton2trt-hash.github.io/Portfolio-PRINCIPAL</a>
+        <a href="https://www.linkedin.com/in/renato-silva-pereira-analisededados">linkedin.com/in/renato-silva-pereira-analisededados</a>
+        <a href="https://github.com/renaton2trt-hash">github.com/renaton2trt-hash</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Resumo Profissional</h2>
+      <p>Profissional formado em Análise e Desenvolvimento de Sistemas (ADS) e Data Science &amp; Analytics (DSA), atuando com análise de dados, suporte técnico, gerenciamento de dispositivos móveis (MDM) e melhoria contínua de processos. Experiência prática na construção de pipelines ETL (Python/SQL), estudos estatísticos reproduzíveis (Python/R), dashboards executivos (Power BI/Excel) e aplicações web full-stack.</p>
+    </section>
+
+    <section>
+      <h2>Experiência Profissional</h2>
+      <div class="item-head"><span>Suporte Técnico, MDM &amp; Análise de Dados</span><span class="item-sub">Stefanini · Rio de Janeiro, RJ</span></div>
+      <ul>
+        <li>Sustentação técnica, gerenciamento de dispositivos móveis (MDM) e suporte a ambientes corporativos.</li>
+        <li>Análise de dados operacionais e automação de rotinas voltadas à melhoria contínua de processos e SLA.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projetos em Destaque</h2>
+      <ul>
+        <li><strong>Saúde Mental de Jovens no Brasil (2014–2025):</strong> Estudo epidemiológico reproduzível integrando bases oficiais (ANVISA, IBGE, DATASUS, CFF, Fiocruz) com Star Schema SQLite, Python (SciPy/pandas), R (ggplot2/R Markdown), Excel e Power BI.</li>
+        <li><strong>Gestão de Transferência de Patrimônio (Sistema Ágora):</strong> Pipeline ETL em Python e SQLite que automatiza exportações CSV do ERP Ágora, reduzindo horas de planilhas manuais para execução em segundos com painel de SLA.</li>
+        <li><strong>SAlemanyReyes — Escola de Idiomas Virtual:</strong> Plataforma full-stack em produção (Firebase + Google Apps Script) com PIX EMVCo (CRC16), gerador nativo de PDF/JPEG, agenda sem conflitos e sala WebRTC.</li>
+        <li><strong>ClinicaPro &amp; OdontoMapa:</strong> Sistemas web em Node.js 22 + SQLite nativo com CRM Kanban, Webhook UTM, cálculo de CAC/ROI, busca geolocalizada com SEO Schema.org, Asaas e conformidade LGPD.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Formação Acadêmica</h2>
+      <ul>
+        <li><strong>Análise e Desenvolvimento de Sistemas (ADS)</strong> — Concluída</li>
+        <li><strong>Data Science &amp; Analytics (DSA)</strong> — Concluída</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Competências Técnicas</h2>
+      <p><strong>Dados &amp; BI:</strong> Python, pandas, SciPy, R (ggplot2, R Markdown), SQL, SQLite, Power BI (DAX, Power Query M), Excel Avançado, ETL.<br>
+      <strong>Suporte &amp; Operações:</strong> Suporte Técnico N2, Gerenciamento de Dispositivos Móveis (MDM), Melhoria de Processos, SLA/ITSM, LGPD.<br>
+      <strong>Web &amp; Sistemas:</strong> JavaScript (ES2022), TypeScript, Node.js, React, Vite, Tailwind CSS, HTML5/CSS3, Firebase, Git/GitHub.</p>
+    </section>
+  </article>
+</body>
+</html>

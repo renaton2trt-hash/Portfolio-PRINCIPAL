@@ -1,233 +1,734 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Executivo - Gestão Patrimonial & Ágora</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .card-kpi { border-radius: 12px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .kpi-title { font-size: 0.85rem; text-transform: uppercase; color: #6c757d; font-weight: 600; }
-        .kpi-value { font-size: 1.8rem; font-weight: 700; color: #1e293b; }
-        .chart-card { border-radius: 12px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.05); background: white; padding: 20px; }
-        .header-bg { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; padding: 25px 0; margin-bottom: 30px; border-radius: 0 0 16px 16px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Transferência de Patrimônio (Sistema Ágora) — Demo Interativa</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17231c;
+      --muted: #5c6b61;
+      --line: #dfe7dc;
+      --green: #15803d;
+      --green-dark: #166534;
+      --emerald: #10b981;
+      --amber: #d97706;
+      --surface: rgba(255, 255, 255, .94);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 6% -4%, rgba(16, 185, 129, .18), transparent 34rem),
+        radial-gradient(circle at 94% 0, rgba(217, 119, 6, .13), transparent 32rem),
+        linear-gradient(180deg, #f7f6f0, #f1f5ef);
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(21, 128, 61, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21, 128, 61, .035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 68%);
+    }
+    .appbar {
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+      padding: 0 24px;
+    }
+    .appbar-inner {
+      max-width: 1240px;
+      margin: auto;
+      padding: 10px 14px 10px 16px;
+      border: 1px solid rgba(223, 231, 220, .95);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: 0 14px 38px rgba(21, 128, 61, .1);
+      backdrop-filter: blur(18px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #166534, #10b981 58%, #84cc16);
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, .27);
+    }
+    .brand strong { display: block; font-size: 14px; letter-spacing: -.02em; }
+    .brand span { display: block; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .appbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #166534;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+    .nav-pill:hover { background: #dcfce7; }
+    .source-label {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    main {
+      position: relative;
+      max-width: 1240px;
+      margin: auto;
+      padding: 46px 24px 48px;
+    }
+    .report-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      margin: 0;
+      padding: 7px 12px;
+      border: 1px solid #bbf7d0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .82);
+      color: #166534;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 18px 0 14px;
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.02;
+      letter-spacing: -.05em;
+    }
+    .lead {
+      max-width: 680px;
+      margin: 0;
+      color: #536358;
+      font-size: 17px;
+      line-height: 1.62;
+    }
+    .toolbar {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 18px 44px rgba(21, 128, 61, .1);
+    }
+    .toolbar-title {
+      margin: 0 0 13px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: #3f5547;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .actions button, .upload {
+      padding: 10px 15px;
+      border-radius: 999px;
+      font: 800 13px Inter, system-ui, sans-serif;
+      cursor: pointer;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .actions button:hover, .upload:hover { transform: translateY(-1px); }
+    .actions .primary {
+      border: 0;
+      background: linear-gradient(135deg, #166534, #10b981);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(16, 185, 129, .24);
+    }
+    .upload {
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      color: #166534;
+      display: inline-flex;
+      align-items: center;
+    }
+    .secondary-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #334155;
+    }
+    #fileInput { position: absolute; opacity: 0; pointer-events: none; }
+    .privacy {
+      margin: 0 0 18px;
+      padding: 14px 18px;
+      border: 1px solid #e7e5d8;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .75);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .privacy a { color: #15803d; font-weight: 800; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      padding: 20px 18px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: 0 16px 38px rgba(21, 128, 61, .06);
+    }
+    .card:nth-child(1) { background: #f0fdf4; }
+    .card:nth-child(2) { background: #ecfeff; }
+    .card:nth-child(3) { background: #fffbeb; }
+    .card:nth-child(4) { background: #f5f3ff; }
+    .card:nth-child(5) { background: #fdf2f8; }
+    .card span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .card strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 26px;
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .card small {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .panel {
+      margin-bottom: 16px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: 0 18px 44px rgba(21, 128, 61, .06);
+    }
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 17px;
+      letter-spacing: -.025em;
+    }
+    .summary {
+      margin: 0;
+      color: #3f5246;
+      font-size: 15.5px;
+      line-height: 1.72;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 175px 1fr 105px;
+      align-items: center;
+      gap: 12px;
+      margin: 11px 0;
+      font-size: 13px;
+    }
+    .bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .bar-row strong { text-align: right; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+    .track { height: 10px; overflow: hidden; border-radius: 999px; background: #e8eee9; }
+    .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #166534, #10b981); transition: width .35s ease; }
+    .bar-row:nth-child(2) .fill { background: #22c55e; }
+    .bar-row:nth-child(3) .fill { background: #0ea5e9; }
+    .bar-row:nth-child(4) .fill { background: #f59e0b; }
+    .bar-row:nth-child(5) .fill { background: #8b5cf6; }
+    .table-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .table-head h2 { margin: 0; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filters input, .filters select {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font: 600 13px Inter, system-ui, sans-serif;
+      color: var(--ink);
+    }
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      min-width: 860px;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-top: 1px solid #e6ece7;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: #f2f7f3;
+      color: #46584c;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    tbody tr:hover { background: #f7fbf8; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .st-concluida { background: #dcfce7; color: #166534; }
+    .st-transito { background: #fef3c7; color: #92400e; }
+    .st-pendente { background: #fee2e2; color: #991b1b; }
+    .error-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: #166534; font-weight: 800; text-decoration: none; }
+    @media (max-width: 960px) {
+      .report-head { grid-template-columns: 1fr; gap: 20px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .appbar { padding: 0 12px; }
+      .source-label { display: none; }
+      main { padding: 28px 14px 36px; }
+      .metrics { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 120px 1fr 90px; }
+    }
+  </style>
 </head>
 <body>
-  <div id="portfolio-demo-bar" style="background:#101312;color:#f4f7f5;border-bottom:1px solid #2b3530;padding:10px 18px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-    <a href="../" style="color:#00e69a;text-decoration:none;font-weight:800;">← Voltar ao portfólio · Renato Pereira</a>
-    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
-      
-      <a href="https://github.com/renaton2trt-hash/gestao-transferencia-patrimonio" target="_blank" rel="noopener noreferrer" style="color:#b8c2bc;text-decoration:none;font-weight:700;">Ver código no GitHub ↗</a>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand" href="../">
+        <div class="brand-mark">RP</div>
+        <span>
+          <strong>Gestão Patrimonial · Sistema Ágora</strong>
+          <span>Pipeline ETL Python/SQL · Indicadores de Transferência e SLA</span>
+        </span>
+      </a>
+      <div class="appbar-nav">
+        <span class="source-label" id="sourceLabel">Base Ágora · 50 registros</span>
+        <a class="nav-pill" href="../">← Portfólio</a>
+        <a class="nav-pill" href="https://github.com/renaton2trt-hash/gestao-transferencia-patrimonio" target="_blank" rel="noopener noreferrer">Código GitHub ↗</a>
+      </div>
     </div>
-  </div>
+  </header>
 
-
-    <div class="header-bg text-center">
-        <h2>🏢 Dashboard Executivo de Gestão Patrimonial</h2>
-        <p class="mb-0 text-light opacity-75">Integração Contínua com o Sistema Ágora | Relatório de Transferências & SLAs</p>
-    </div>
-
-    <div class="container pb-5">
-        <!-- 1. CARDS DE KPI -->
-        <div class="row g-3 mb-4">
-            <div class="col-md-3">
-                <div class="card card-kpi p-3 bg-white border-start border-4 border-primary">
-                    <div class="kpi-title">Valor Total de Patrimônio</div>
-                    <div class="kpi-value text-primary">R$ 3,314,285.00</div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card card-kpi p-3 bg-white border-start border-4 border-success">
-                    <div class="kpi-title">Bens Ativos Cadastrados</div>
-                    <div class="kpi-value text-success">200</div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card card-kpi p-3 bg-white border-start border-4 border-warning">
-                    <div class="kpi-title">Registros Importados do Ágora</div>
-                    <div class="kpi-value text-warning">50</div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card card-kpi p-3 bg-white border-start border-4 border-danger">
-                    <div class="kpi-title">Bens Em Trânsito (Pendente)</div>
-                    <div class="kpi-value text-danger">0</div>
-                </div>
-            </div>
+  <main>
+    <section class="report-head">
+      <div>
+        <p class="eyebrow">ETL · SQLite · Operação Patrimonial</p>
+        <h1>Relatório automático de transferências Ágora</h1>
+        <p class="lead">Consolida exportações CSV do ERP Ágora diretamente no navegador, calcula valor movimentado, taxa de conclusão, pendências de SLA por unidade e gera resumo executivo pronto para auditoria.</p>
+      </div>
+      <div class="toolbar">
+        <p class="toolbar-title">Fonte de dados da demonstração</p>
+        <div class="actions">
+          <button type="button" class="primary" id="sampleBtn">Usar base Ágora (50)</button>
+          <label class="upload" for="fileInput">Enviar CSV</label>
+          <input type="file" id="fileInput" accept=".csv,text/csv">
+          <button type="button" class="secondary-btn" id="downloadBtn">Baixar resumo</button>
         </div>
+      </div>
+    </section>
 
-        <!-- 2. GRÁFICOS -->
-        <div class="row g-4 mb-4">
-            <div class="col-md-6">
-                <div class="chart-card">
-                    <h5 class="mb-3 fw-bold text-secondary">📊 Valor por Categoria de Patrimônio</h5>
-                    <canvas id="chartCategoria" height="200"></canvas>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="chart-card">
-                    <h5 class="mb-3 fw-bold text-secondary">⏱️ Status das Solicitações no Ágora</h5>
-                    <canvas id="chartAgora" height="200"></canvas>
-                </div>
-            </div>
+    <p class="privacy">
+      <strong>Processamento 100% local no navegador:</strong> nenhum arquivo enviado sai do seu dispositivo. O pipeline completo em Python (<code>pipeline_ingestao_agora.py</code>), banco SQLite e consultas DBeaver estão em
+      <a href="https://github.com/renaton2trt-hash/gestao-transferencia-patrimonio" target="_blank" rel="noopener noreferrer">gestao-transferencia-patrimonio</a>.
+    </p>
+
+    <div class="error-box" id="errorBox" role="alert"></div>
+
+    <section class="metrics" aria-label="Indicadores principais">
+      <article class="card">
+        <span>Movimentações</span>
+        <strong id="kpiTotal">—</strong>
+        <small id="kpiTotalSub">registros filtrados</small>
+      </article>
+      <article class="card">
+        <span>Valor avaliado</span>
+        <strong id="kpiValor">—</strong>
+        <small>patrimônio movimentado</small>
+      </article>
+      <article class="card">
+        <span>Concluídas</span>
+        <strong id="kpiConcluidas">—</strong>
+        <small id="kpiConcluidasSub">taxa de entrega</small>
+      </article>
+      <article class="card">
+        <span>Em trânsito / pendentes</span>
+        <strong id="kpiAbertas">—</strong>
+        <small id="kpiAbertasSub">monitoramento de SLA</small>
+      </article>
+      <article class="card">
+        <span>Ticket médio</span>
+        <strong id="kpiTicket">—</strong>
+        <small>valor médio por item</small>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Resumo executivo</h2>
+      <p class="summary" id="execSummary">Carregando indicadores...</p>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Valor movimentado por categoria</h2>
+        <div id="barsCategoria"></div>
+      </article>
+      <article class="panel">
+        <h2>Distribuição por status de SLA</h2>
+        <div id="barsStatus"></div>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Unidades de destino mais demandadas</h2>
+        <div id="barsDestino"></div>
+      </article>
+      <article class="panel">
+        <h2>Volume por operador responsável</h2>
+        <div id="barsOperador"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="table-head">
+        <h2>Movimentações tratadas do Sistema Ágora</h2>
+        <div class="filters">
+          <input type="search" id="searchInput" placeholder="Buscar por ID, tag, item ou unidade...">
+          <select id="statusFilter" aria-label="Filtrar por status">
+            <option value="">Todos os status</option>
+            <option value="Concluída">Concluída</option>
+            <option value="Em Trânsito">Em Trânsito</option>
+            <option value="Pendente">Pendente</option>
+          </select>
+          <select id="catFilter" aria-label="Filtrar por categoria">
+            <option value="">Todas as categorias</option>
+          </select>
         </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Ágora</th>
+              <th>Tag</th>
+              <th>Categoria</th>
+              <th>Valor avaliado</th>
+              <th>Origem → Destino</th>
+              <th>Operador</th>
+              <th>Data</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
 
-        <!-- 3. TABELA DE DADOS -->
-        <div class="chart-card">
-            <h5 class="mb-3 fw-bold text-secondary">📋 Últimas Movimentações Importadas do Ágora (ETL)</h5>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead class="table-light">
-                        <tr>
-                            <th>ID Ágora</th>
-                            <th>Tag Patrimônio</th>
-                            <th>Descrição</th>
-                            <th>Categoria</th>
-                            <th>Valor Avaliado</th>
-                            <th>Origem ➔ Destino</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+    <footer>
+      <span>Renato Pereira · Pipeline ETL &amp; Gestão Patrimonial (Sistema Ágora)</span>
+      <span><a href="../">← Voltar ao Portfólio Principal</a> · <a href="https://github.com/renaton2trt-hash/gestao-transferencia-patrimonio" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a></span>
+    </footer>
+  </main>
 
-                        <tr>
-                            <td><span class="badge bg-dark">AGORA-1001</span></td>
-                            <td><strong>PAT-200101</strong></td>
-                            <td>Item Ágora Mobiliário e Escritório #1</td>
-                            <td>Mobiliário e Escritório</td>
-                            <td>R$ 20,882.73</td>
-                            <td><small>Filial  ➔ Filial </small></td>
-                            <td><span class="badge bg-success">Concluida</span></td>
-                        </tr>
-    
-                        <tr>
-                            <td><span class="badge bg-dark">AGORA-1002</span></td>
-                            <td><strong>PAT-200102</strong></td>
-                            <td>Item Ágora Maquinário e Ferramentas #2</td>
-                            <td>Maquinário e Ferramentas</td>
-                            <td>R$ 13,087.27</td>
-                            <td><small>Filial  ➔ Filial </small></td>
-                            <td><span class="badge bg-success">Concluida</span></td>
-                        </tr>
-    
-                        <tr>
-                            <td><span class="badge bg-dark">AGORA-1003</span></td>
-                            <td><strong>PAT-200103</strong></td>
-                            <td>Item Ágora Equipamentos de TI #3</td>
-                            <td>Equipamentos de TI</td>
-                            <td>R$ 8,750.92</td>
-                            <td><small>Filial  ➔ Matriz </small></td>
-                            <td><span class="badge bg-success">Concluida</span></td>
-                        </tr>
-    
-                        <tr>
-                            <td><span class="badge bg-dark">AGORA-1004</span></td>
-                            <td><strong>PAT-200104</strong></td>
-                            <td>Item Ágora Mobiliário e Escritório #4</td>
-                            <td>Mobiliário e Escritório</td>
-                            <td>R$ 18,486.41</td>
-                            <td><small>Filial  ➔ Filial </small></td>
-                            <td><span class="badge bg-warning text-dark">Em Transito</span></td>
-                        </tr>
-    
-                        <tr>
-                            <td><span class="badge bg-dark">AGORA-1005</span></td>
-                            <td><strong>PAT-200105</strong></td>
-                            <td>Item Ágora Veículos Corporativos #5</td>
-                            <td>Veículos Corporativos</td>
-                            <td>R$ 14,826.48</td>
-                            <td><small>Centro de Distribuição  ➔ Filial </small></td>
-                            <td><span class="badge bg-success">Concluida</span></td>
-                        </tr>
-    
-                        <tr>
-                            <td><span class="badge bg-dark">AGORA-1006</span></td>
-                            <td><strong>PAT-200106</strong></td>
-                            <td>Item Ágora Veículos Corporativos #6</td>
-                            <td>Veículos Corporativos</td>
-                            <td>R$ 2,401.54</td>
-                            <td><small>Filial  ➔ Centro de Distribuição </small></td>
-                            <td><span class="badge bg-success">Concluida</span></td>
-                        </tr>
-    
-                        <tr>
-                            <td><span class="badge bg-dark">AGORA-1007</span></td>
-                            <td><strong>PAT-200107</strong></td>
-                            <td>Item Ágora Mobiliário e Escritório #7</td>
-                            <td>Mobiliário e Escritório</td>
-                            <td>R$ 13,781.15</td>
-                            <td><small>Matriz  ➔ Filial </small></td>
-                            <td><span class="badge bg-success">Concluida</span></td>
-                        </tr>
-    
-                        <tr>
-                            <td><span class="badge bg-dark">AGORA-1008</span></td>
-                            <td><strong>PAT-200108</strong></td>
-                            <td>Item Ágora Veículos Corporativos #8</td>
-                            <td>Veículos Corporativos</td>
-                            <td>R$ 6,689.49</td>
-                            <td><small>Filial  ➔ Matriz </small></td>
-                            <td><span class="badge bg-secondary">Pendente</span></td>
-                        </tr>
-    
-                        <tr>
-                            <td><span class="badge bg-dark">AGORA-1009</span></td>
-                            <td><strong>PAT-200109</strong></td>
-                            <td>Item Ágora Maquinário e Ferramentas #9</td>
-                            <td>Maquinário e Ferramentas</td>
-                            <td>R$ 9,744.68</td>
-                            <td><small>Filial  ➔ Matriz </small></td>
-                            <td><span class="badge bg-secondary">Pendente</span></td>
-                        </tr>
-    
-                        <tr>
-                            <td><span class="badge bg-dark">AGORA-1010</span></td>
-                            <td><strong>PAT-200110</strong></td>
-                            <td>Item Ágora Mobiliário e Escritório #10</td>
-                            <td>Mobiliário e Escritório</td>
-                            <td>R$ 11,103.34</td>
-                            <td><small>Filial  ➔ Filial </small></td>
-                            <td><span class="badge bg-warning text-dark">Em Transito</span></td>
-                        </tr>
-    
-                    </tbody>
-                </table>
-            </div>
+  <script>
+    const SAMPLE_DATA = [{"id": "AGORA-1001", "tag": "PAT-200101", "item": "Item Ágora Mobiliário e Escritório #1", "categoria": "Mobiliário e Escritório", "valor": 20882.73, "origem": "Filial - Rio de Janeiro", "destino": "Filial - Curitiba", "status": "Concluída", "data": "2026-07-06 12:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1002", "tag": "PAT-200102", "item": "Item Ágora Maquinário e Ferramentas #2", "categoria": "Maquinário e Ferramentas", "valor": 13087.27, "origem": "Filial - Rio de Janeiro", "destino": "Filial - Curitiba", "status": "Concluída", "data": "2026-07-07 12:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1003", "tag": "PAT-200103", "item": "Item Ágora Equipamentos de TI #3", "categoria": "Equipamentos de TI", "valor": 8750.92, "origem": "Filial - Belo Horizonte", "destino": "Matriz - São Paulo", "status": "Concluída", "data": "2026-07-08 13:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1004", "tag": "PAT-200104", "item": "Item Ágora Mobiliário e Escritório #4", "categoria": "Mobiliário e Escritório", "valor": 18486.41, "origem": "Filial - Curitiba", "destino": "Filial - Salvador", "status": "Em Trânsito", "data": "2026-07-16 17:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1005", "tag": "PAT-200105", "item": "Item Ágora Veículos Corporativos #5", "categoria": "Veículos Corporativos", "valor": 14826.48, "origem": "Centro de Distribuição - Campinas", "destino": "Filial - Curitiba", "status": "Concluída", "data": "2026-07-22 09:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1006", "tag": "PAT-200106", "item": "Item Ágora Veículos Corporativos #6", "categoria": "Veículos Corporativos", "valor": 2401.54, "origem": "Filial - Curitiba", "destino": "Centro de Distribuição - Campinas", "status": "Concluída", "data": "2026-07-02 11:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1007", "tag": "PAT-200107", "item": "Item Ágora Mobiliário e Escritório #7", "categoria": "Mobiliário e Escritório", "valor": 13781.15, "origem": "Matriz - São Paulo", "destino": "Filial - Rio de Janeiro", "status": "Concluída", "data": "2026-07-24 11:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1008", "tag": "PAT-200108", "item": "Item Ágora Veículos Corporativos #8", "categoria": "Veículos Corporativos", "valor": 6689.49, "origem": "Filial - Belo Horizonte", "destino": "Matriz - São Paulo", "status": "Pendente", "data": "2026-07-20 10:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1009", "tag": "PAT-200109", "item": "Item Ágora Maquinário e Ferramentas #9", "categoria": "Maquinário e Ferramentas", "valor": 9744.68, "origem": "Filial - Curitiba", "destino": "Matriz - São Paulo", "status": "Pendente", "data": "2026-07-22 17:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1010", "tag": "PAT-200110", "item": "Item Ágora Mobiliário e Escritório #10", "categoria": "Mobiliário e Escritório", "valor": 11103.34, "origem": "Filial - Curitiba", "destino": "Filial - Salvador", "status": "Em Trânsito", "data": "2026-07-12 12:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1011", "tag": "PAT-200111", "item": "Item Ágora Maquinário e Ferramentas #11", "categoria": "Maquinário e Ferramentas", "valor": 16097.19, "origem": "Filial - Rio de Janeiro", "destino": "Filial - Curitiba", "status": "Concluída", "data": "2026-07-01 11:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1012", "tag": "PAT-200112", "item": "Item Ágora Mobiliário e Escritório #12", "categoria": "Mobiliário e Escritório", "valor": 23970.51, "origem": "Filial - Curitiba", "destino": "Centro de Distribuição - Campinas", "status": "Pendente", "data": "2026-07-15 10:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1013", "tag": "PAT-200113", "item": "Item Ágora Equipamentos de TI #13", "categoria": "Equipamentos de TI", "valor": 20750.68, "origem": "Centro de Distribuição - Campinas", "destino": "Filial - Salvador", "status": "Concluída", "data": "2026-07-27 08:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1014", "tag": "PAT-200114", "item": "Item Ágora Maquinário e Ferramentas #14", "categoria": "Maquinário e Ferramentas", "valor": 13148.2, "origem": "Matriz - São Paulo", "destino": "Filial - Salvador", "status": "Em Trânsito", "data": "2026-07-19 15:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1015", "tag": "PAT-200115", "item": "Item Ágora Mobiliário e Escritório #15", "categoria": "Mobiliário e Escritório", "valor": 20760.19, "origem": "Filial - Belo Horizonte", "destino": "Filial - Salvador", "status": "Concluída", "data": "2026-07-14 10:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1016", "tag": "PAT-200116", "item": "Item Ágora Maquinário e Ferramentas #16", "categoria": "Maquinário e Ferramentas", "valor": 6204.19, "origem": "Filial - Belo Horizonte", "destino": "Filial - Curitiba", "status": "Concluída", "data": "2026-07-27 14:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1017", "tag": "PAT-200117", "item": "Item Ágora Veículos Corporativos #17", "categoria": "Veículos Corporativos", "valor": 19365.92, "origem": "Filial - Rio de Janeiro", "destino": "Filial - Curitiba", "status": "Pendente", "data": "2026-07-08 12:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1018", "tag": "PAT-200118", "item": "Item Ágora Mobiliário e Escritório #18", "categoria": "Mobiliário e Escritório", "valor": 24371.18, "origem": "Filial - Curitiba", "destino": "Filial - Rio de Janeiro", "status": "Em Trânsito", "data": "2026-07-02 13:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1019", "tag": "PAT-200119", "item": "Item Ágora Maquinário e Ferramentas #19", "categoria": "Maquinário e Ferramentas", "valor": 18061.71, "origem": "Matriz - São Paulo", "destino": "Centro de Distribuição - Campinas", "status": "Em Trânsito", "data": "2026-07-09 14:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1020", "tag": "PAT-200120", "item": "Item Ágora Veículos Corporativos #20", "categoria": "Veículos Corporativos", "valor": 13889.98, "origem": "Centro de Distribuição - Campinas", "destino": "Filial - Salvador", "status": "Em Trânsito", "data": "2026-07-17 13:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1021", "tag": "PAT-200121", "item": "Item Ágora Mobiliário e Escritório #21", "categoria": "Mobiliário e Escritório", "valor": 19522.37, "origem": "Centro de Distribuição - Campinas", "destino": "Filial - Curitiba", "status": "Em Trânsito", "data": "2026-07-11 13:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1022", "tag": "PAT-200122", "item": "Item Ágora Equipamentos de TI #22", "categoria": "Equipamentos de TI", "valor": 14816.59, "origem": "Filial - Salvador", "destino": "Filial - Belo Horizonte", "status": "Concluída", "data": "2026-07-05 08:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1023", "tag": "PAT-200123", "item": "Item Ágora Veículos Corporativos #23", "categoria": "Veículos Corporativos", "valor": 16509.28, "origem": "Filial - Rio de Janeiro", "destino": "Filial - Belo Horizonte", "status": "Concluída", "data": "2026-07-15 09:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1024", "tag": "PAT-200124", "item": "Item Ágora Equipamentos de TI #24", "categoria": "Equipamentos de TI", "valor": 18467.27, "origem": "Filial - Curitiba", "destino": "Matriz - São Paulo", "status": "Concluída", "data": "2026-07-20 08:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1025", "tag": "PAT-200125", "item": "Item Ágora Veículos Corporativos #25", "categoria": "Veículos Corporativos", "valor": 1395.95, "origem": "Filial - Salvador", "destino": "Filial - Belo Horizonte", "status": "Concluída", "data": "2026-07-07 13:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1026", "tag": "PAT-200126", "item": "Item Ágora Veículos Corporativos #26", "categoria": "Veículos Corporativos", "valor": 24100.11, "origem": "Filial - Curitiba", "destino": "Centro de Distribuição - Campinas", "status": "Pendente", "data": "2026-07-13 16:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1027", "tag": "PAT-200127", "item": "Item Ágora Veículos Corporativos #27", "categoria": "Veículos Corporativos", "valor": 17828.43, "origem": "Matriz - São Paulo", "destino": "Filial - Salvador", "status": "Concluída", "data": "2026-07-22 14:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1028", "tag": "PAT-200128", "item": "Item Ágora Mobiliário e Escritório #28", "categoria": "Mobiliário e Escritório", "valor": 2685.44, "origem": "Filial - Rio de Janeiro", "destino": "Filial - Curitiba", "status": "Pendente", "data": "2026-07-07 09:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1029", "tag": "PAT-200129", "item": "Item Ágora Mobiliário e Escritório #29", "categoria": "Mobiliário e Escritório", "valor": 14784.96, "origem": "Matriz - São Paulo", "destino": "Filial - Rio de Janeiro", "status": "Concluída", "data": "2026-07-06 17:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1030", "tag": "PAT-200130", "item": "Item Ágora Mobiliário e Escritório #30", "categoria": "Mobiliário e Escritório", "valor": 17626.3, "origem": "Filial - Curitiba", "destino": "Filial - Belo Horizonte", "status": "Concluída", "data": "2026-07-09 14:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1031", "tag": "PAT-200131", "item": "Item Ágora Veículos Corporativos #31", "categoria": "Veículos Corporativos", "valor": 12576.54, "origem": "Filial - Curitiba", "destino": "Filial - Rio de Janeiro", "status": "Pendente", "data": "2026-07-17 11:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1032", "tag": "PAT-200132", "item": "Item Ágora Equipamentos de TI #32", "categoria": "Equipamentos de TI", "valor": 11191.12, "origem": "Matriz - São Paulo", "destino": "Filial - Salvador", "status": "Concluída", "data": "2026-07-06 14:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1033", "tag": "PAT-200133", "item": "Item Ágora Equipamentos de TI #33", "categoria": "Equipamentos de TI", "valor": 2511.74, "origem": "Filial - Belo Horizonte", "destino": "Filial - Curitiba", "status": "Concluída", "data": "2026-07-11 09:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1034", "tag": "PAT-200134", "item": "Item Ágora Maquinário e Ferramentas #34", "categoria": "Maquinário e Ferramentas", "valor": 14798.15, "origem": "Matriz - São Paulo", "destino": "Filial - Curitiba", "status": "Concluída", "data": "2026-07-03 12:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1035", "tag": "PAT-200135", "item": "Item Ágora Maquinário e Ferramentas #35", "categoria": "Maquinário e Ferramentas", "valor": 24691.69, "origem": "Filial - Curitiba", "destino": "Centro de Distribuição - Campinas", "status": "Em Trânsito", "data": "2026-07-02 08:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1036", "tag": "PAT-200136", "item": "Item Ágora Equipamentos de TI #36", "categoria": "Equipamentos de TI", "valor": 1522.25, "origem": "Filial - Salvador", "destino": "Centro de Distribuição - Campinas", "status": "Concluída", "data": "2026-07-09 12:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1037", "tag": "PAT-200137", "item": "Item Ágora Maquinário e Ferramentas #37", "categoria": "Maquinário e Ferramentas", "valor": 19431.88, "origem": "Matriz - São Paulo", "destino": "Filial - Salvador", "status": "Concluída", "data": "2026-07-25 09:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1038", "tag": "PAT-200138", "item": "Item Ágora Equipamentos de TI #38", "categoria": "Equipamentos de TI", "valor": 9231.14, "origem": "Filial - Rio de Janeiro", "destino": "Filial - Curitiba", "status": "Concluída", "data": "2026-07-12 12:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1039", "tag": "PAT-200139", "item": "Item Ágora Mobiliário e Escritório #39", "categoria": "Mobiliário e Escritório", "valor": 20596.03, "origem": "Filial - Salvador", "destino": "Filial - Curitiba", "status": "Concluída", "data": "2026-07-13 16:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1040", "tag": "PAT-200140", "item": "Item Ágora Veículos Corporativos #40", "categoria": "Veículos Corporativos", "valor": 7998.41, "origem": "Filial - Rio de Janeiro", "destino": "Matriz - São Paulo", "status": "Em Trânsito", "data": "2026-07-06 11:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1041", "tag": "PAT-200141", "item": "Item Ágora Equipamentos de TI #41", "categoria": "Equipamentos de TI", "valor": 10849.57, "origem": "Filial - Salvador", "destino": "Filial - Rio de Janeiro", "status": "Em Trânsito", "data": "2026-07-01 12:30:00", "operador": "Ana Paula (Patrimônio)"}, {"id": "AGORA-1042", "tag": "PAT-200142", "item": "Item Ágora Veículos Corporativos #42", "categoria": "Veículos Corporativos", "valor": 22589.97, "origem": "Filial - Salvador", "destino": "Matriz - São Paulo", "status": "Em Trânsito", "data": "2026-07-24 09:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1043", "tag": "PAT-200143", "item": "Item Ágora Mobiliário e Escritório #43", "categoria": "Mobiliário e Escritório", "valor": 8080.66, "origem": "Filial - Salvador", "destino": "Filial - Curitiba", "status": "Concluída", "data": "2026-07-11 11:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1044", "tag": "PAT-200144", "item": "Item Ágora Equipamentos de TI #44", "categoria": "Equipamentos de TI", "valor": 23794.04, "origem": "Matriz - São Paulo", "destino": "Centro de Distribuição - Campinas", "status": "Concluída", "data": "2026-07-25 10:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1045", "tag": "PAT-200145", "item": "Item Ágora Equipamentos de TI #45", "categoria": "Equipamentos de TI", "valor": 21958.33, "origem": "Filial - Belo Horizonte", "destino": "Matriz - São Paulo", "status": "Em Trânsito", "data": "2026-07-16 09:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1046", "tag": "PAT-200146", "item": "Item Ágora Maquinário e Ferramentas #46", "categoria": "Maquinário e Ferramentas", "valor": 20875.1, "origem": "Filial - Belo Horizonte", "destino": "Matriz - São Paulo", "status": "Em Trânsito", "data": "2026-07-21 17:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1047", "tag": "PAT-200147", "item": "Item Ágora Mobiliário e Escritório #47", "categoria": "Mobiliário e Escritório", "valor": 13857.95, "origem": "Filial - Belo Horizonte", "destino": "Centro de Distribuição - Campinas", "status": "Concluída", "data": "2026-07-16 11:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1048", "tag": "PAT-200148", "item": "Item Ágora Equipamentos de TI #48", "categoria": "Equipamentos de TI", "valor": 6814.17, "origem": "Filial - Salvador", "destino": "Centro de Distribuição - Campinas", "status": "Concluída", "data": "2026-07-12 09:30:00", "operador": "Juliana Paes (TI)"}, {"id": "AGORA-1049", "tag": "PAT-200149", "item": "Item Ágora Maquinário e Ferramentas #49", "categoria": "Maquinário e Ferramentas", "valor": 12228.04, "origem": "Centro de Distribuição - Campinas", "destino": "Filial - Rio de Janeiro", "status": "Pendente", "data": "2026-07-14 16:30:00", "operador": "Marcos Viana (Logística)"}, {"id": "AGORA-1050", "tag": "PAT-200150", "item": "Item Ágora Maquinário e Ferramentas #50", "categoria": "Maquinário e Ferramentas", "valor": 6998.51, "origem": "Filial - Belo Horizonte", "destino": "Filial - Salvador", "status": "Em Trânsito", "data": "2026-07-10 08:30:00", "operador": "Marcos Viana (Logística)"}];
+    let activeRows = [...SAMPLE_DATA];
+
+    const fmtBRL = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+    const fmtBRLCompact = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(v);
+    const fmtPct = (v) => `${v.toFixed(1).replace('.', ',')}%`;
+
+    function normalizeStatus(raw) {
+      const s = (raw || '').trim().toLowerCase();
+      if (s.includes('conclu')) return 'Concluída';
+      if (s.includes('trans') || s.includes('trâns')) return 'Em Trânsito';
+      return 'Pendente';
+    }
+
+    function statusClass(st) {
+      if (st === 'Concluída') return 'st-concluida';
+      if (st === 'Em Trânsito') return 'st-transito';
+      return 'st-pendente';
+    }
+
+    function populateCategories(rows) {
+      const select = document.getElementById('catFilter');
+      const current = select.value;
+      const cats = Array.from(new Set(rows.map((r) => r.categoria))).sort();
+      select.innerHTML = '<option value="">Todas as categorias</option>' + cats.map((c) => `<option value="${c}">${c}</option>`).join('');
+      if (cats.includes(current)) select.value = current;
+    }
+
+    function getFilteredRows() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const st = document.getElementById('statusFilter').value;
+      const cat = document.getElementById('catFilter').value;
+      return activeRows.filter((r) => {
+        if (st && r.status !== st) return false;
+        if (cat && r.categoria !== cat) return false;
+        if (q) {
+          const hay = `${r.id} ${r.tag} ${r.item} ${r.origem} ${r.destino} ${r.operador}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderBars(containerId, entries, formatRight) {
+      const el = document.getElementById(containerId);
+      const maxVal = Math.max(...entries.map((e) => e.metric), 1);
+      el.innerHTML = entries.map((e) => `
+        <div class="bar-row">
+          <span class="bar-label" title="${e.label}">${e.label}</span>
+          <div class="track"><div class="fill" style="width:${Math.max(4, (e.metric / maxVal) * 100)}%"></div></div>
+          <strong>${formatRight(e)}</strong>
         </div>
-    </div>
+      `).join('');
+    }
 
-    <script>
-        // Gráfico de Categoria
-        const ctxCat = document.getElementById('chartCategoria').getContext('2d');
-        new Chart(ctxCat, {
-            type: 'doughnut',
-            data: {
-                labels: ['TI', 'Mobiliário', 'Veículos', 'Maquinário', 'Ar Condicionado'],
-                datasets: [{
-                    data: [657395, 140290, 1768250, 528750, 219600],
-                    backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6']
-                }]
-            },
-            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    function render() {
+      const rows = getFilteredRows();
+      const total = rows.length;
+      const sumValor = rows.reduce((acc, r) => acc + r.valor, 0);
+      const concluidas = rows.filter((r) => r.status === 'Concluída');
+      const transito = rows.filter((r) => r.status === 'Em Trânsito');
+      const pendentes = rows.filter((r) => r.status === 'Pendente');
+      const abertas = transito.length + pendentes.length;
+      const taxa = total ? (concluidas.length / total) * 100 : 0;
+      const ticket = total ? sumValor / total : 0;
+
+      document.getElementById('kpiTotal').textContent = String(total);
+      document.getElementById('kpiTotalSub').textContent = total === activeRows.length ? 'base completa carregada' : `de ${activeRows.length} na base`;
+      document.getElementById('kpiValor').textContent = fmtBRLCompact(sumValor);
+      document.getElementById('kpiConcluidas').textContent = fmtPct(taxa);
+      document.getElementById('kpiConcluidasSub').textContent = `${concluidas.length} de ${total} concluídas`;
+      document.getElementById('kpiAbertas').textContent = String(abertas);
+      document.getElementById('kpiAbertasSub').textContent = `${transito.length} em trânsito · ${pendentes.length} pendentes`;
+      document.getElementById('kpiTicket').textContent = fmtBRLCompact(ticket);
+
+      const groupBy = (key) => {
+        const map = new Map();
+        rows.forEach((r) => {
+          const k = r[key] || 'Não informado';
+          const cur = map.get(k) || { label: k, count: 0, valor: 0 };
+          cur.count += 1;
+          cur.valor += r.valor;
+          map.set(k, cur);
         });
+        return Array.from(map.values());
+      };
 
-        // Gráfico do Ágora
-        const ctxAgora = document.getElementById('chartAgora').getContext('2d');
-        new Chart(ctxAgora, {
-            type: 'bar',
-            data: {
-                labels: ['Concluída', 'Em Trânsito', 'Pendente'],
-                datasets: [{
-                    label: 'Qtd de Movimentações',
-                    data: [35, 10, 5],
-                    backgroundColor: ['#10b981', '#f59e0b', '#64748b']
-                }]
-            },
-            options: { responsive: true, plugins: { legend: { display: false } } }
-        });
-    </script>
+      const byCat = groupBy('categoria').sort((a, b) => b.valor - a.valor).map((x) => ({ ...x, metric: x.valor }));
+      const byStatus = groupBy('status').sort((a, b) => b.count - a.count).map((x) => ({ ...x, metric: x.count }));
+      const byDest = groupBy('destino').sort((a, b) => b.count - a.count).map((x) => ({ ...x, metric: x.count }));
+      const byOp = groupBy('operador').sort((a, b) => b.count - a.count).map((x) => ({ ...x, metric: x.count }));
+
+      renderBars('barsCategoria', byCat, (e) => fmtBRLCompact(e.valor));
+      renderBars('barsStatus', byStatus, (e) => `${e.count} (${fmtPct(total ? (e.count / total) * 100 : 0)})`);
+      renderBars('barsDestino', byDest, (e) => `${e.count} itens`);
+      renderBars('barsOperador', byOp, (e) => `${e.count} reg.`);
+
+      const topCat = byCat[0];
+      const topDest = byDest[0];
+      const valorAberto = [...transito, ...pendentes].reduce((acc, r) => acc + r.valor, 0);
+      document.getElementById('execSummary').innerHTML = total
+        ? `Foram consolidadas <strong>${total} movimentações patrimoniais</strong> somando <strong>${fmtBRL(sumValor)}</strong>. A taxa de conclusão está em <strong>${fmtPct(taxa)}</strong> (${concluidas.length} itens), restando <strong>${abertas} transferências em aberto</strong> (${fmtBRL(valorAberto)} em monitoramento de SLA). A categoria líder em valor é <strong>${topCat.label}</strong> (${fmtBRL(topCat.valor)}) e o destino mais demandado é <strong>${topDest.label}</strong> (${topDest.count} recebimentos).`
+        : 'Nenhum registro corresponde aos filtros selecionados.';
+
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td><strong>${r.id}</strong></td>
+          <td><code>${r.tag}</code></td>
+          <td>${r.categoria}</td>
+          <td>${fmtBRL(r.valor)}</td>
+          <td>${r.origem} → ${r.destino}</td>
+          <td>${r.operador}</td>
+          <td>${r.data.slice(0, 10)}</td>
+          <td><span class="badge ${statusClass(r.status)}">${r.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function parseCsv(text) {
+      const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
+      if (lines.length < 2) throw new Error('O arquivo CSV precisa ter cabeçalho e ao menos uma linha.');
+      const sep = lines[0].includes(';') ? ';' : ',';
+      const headers = lines[0].split(sep).map((h) => h.trim().toUpperCase());
+      const idx = (names) => headers.findIndex((h) => names.some((n) => h.includes(n)));
+
+      const iId = idx(['ID_MOVIMENTACAO', 'ID']);
+      const iTag = idx(['TAG', 'PATRIMONIO']);
+      const iItem = idx(['DESCRICAO', 'ITEM']);
+      const iCat = idx(['CATEGORIA']);
+      const iVal = idx(['VALOR']);
+      const iOrig = idx(['ORIGEM']);
+      const iDest = idx(['DESTINO']);
+      const iStat = idx(['STATUS']);
+      const iData = idx(['DATA']);
+      const iOp = idx(['OPERADOR', 'RESPONSAVEL']);
+      if (iCat === -1 || iVal === -1 || iStat === -1) {
+        throw new Error('Colunas mínimas esperadas não encontradas: CATEGORIA, VALOR e STATUS.');
+      }
+
+      return lines.slice(1).map((line, n) => {
+        const cols = line.split(sep).map((c) => c.trim());
+        const rawVal = (cols[iVal] || '0').replace(/[^0-9.,-]/g, '').replace(',', '.');
+        return {
+          id: iId >= 0 ? cols[iId] : `CSV-${n + 1}`,
+          tag: iTag >= 0 ? cols[iTag] : `PAT-${n + 1}`,
+          item: iItem >= 0 ? cols[iItem] : 'Item importado',
+          categoria: cols[iCat] || 'Geral',
+          valor: Number.parseFloat(rawVal) || 0,
+          origem: iOrig >= 0 ? cols[iOrig] : 'Matriz',
+          destino: iDest >= 0 ? cols[iDest] : 'Filial',
+          status: normalizeStatus(cols[iStat]),
+          data: iData >= 0 ? cols[iData] : '—',
+          operador: iOp >= 0 ? cols[iOp] : 'Operador',
+        };
+      });
+    }
+
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      activeRows = [...SAMPLE_DATA];
+      document.getElementById('errorBox').style.display = 'none';
+      document.getElementById('sourceLabel').textContent = `Base Ágora · ${activeRows.length} registros`;
+      populateCategories(activeRows);
+      render();
+    });
+
+    document.getElementById('fileInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const errBox = document.getElementById('errorBox');
+      try {
+        const text = await file.text();
+        activeRows = parseCsv(text);
+        errBox.style.display = 'none';
+        document.getElementById('sourceLabel').textContent = `${file.name} · ${activeRows.length} reg.`;
+        populateCategories(activeRows);
+        render();
+      } catch (err) {
+        errBox.textContent = err.message || 'Erro ao ler o arquivo CSV.';
+        errBox.style.display = 'block';
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const rows = getFilteredRows();
+      const total = rows.length;
+      const sum = rows.reduce((a, r) => a + r.valor, 0);
+      const concl = rows.filter((r) => r.status === 'Concluída').length;
+      const txt = [
+        'RESUMO EXECUTIVO — GESTÃO PATRIMONIAL (SISTEMA ÁGORA)',
+        '=====================================================',
+        `Movimentações analisadas: ${total}`,
+        `Valor total avaliado: ${fmtBRL(sum)}`,
+        `Concluídas: ${concl} (${fmtPct(total ? (concl / total) * 100 : 0)})`,
+        `Em trânsito / Pendentes: ${total - concl}`,
+        '',
+        document.getElementById('execSummary').textContent,
+      ].join('\n');
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'resumo-gestao-patrimonio-agora.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    ['searchInput', 'statusFilter', 'catFilter'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', render);
+      document.getElementById(id).addEventListener('change', render);
+    });
+
+    populateCategories(activeRows);
+    render();
+  </script>
 </body>
 </html>
